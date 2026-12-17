@@ -48,8 +48,19 @@ def read_state():
 
 
 def save():
+    # The host sometimes keeps an empty file, so read the record back
     data = json.dumps(state).encode()
-    retry(lambda: ftp.storbinary("STOR " + STATE, io.BytesIO(data)))
+
+    def go():
+        ftp.storbinary("STOR " + STATE, io.BytesIO(data))
+        for _ in range(4):
+            buf = io.BytesIO()
+            ftp.retrbinary("RETR " + STATE, buf.write)
+            if buf.getvalue() == data:
+                return
+            time.sleep(1.5)
+        raise OSError("upload record was not stored")
+    retry(go)
 
 
 def mkdirs(path):
@@ -106,7 +117,10 @@ for f in sorted(pathlib.Path(".").rglob("*")):
 state = retry(read_state)
 hashes = {p: hashlib.sha256(d).hexdigest() for p, d in local.items()}
 todo = [p for p in local if state.get(p) != hashes[p]]
-todo.sort(key=lambda p: p.endswith(".html"))  # pages last, once their files exist
+if state:
+    todo.sort(key=lambda p: p.endswith(".html"))  # pages last, once their files exist
+else:
+    todo.sort(key=lambda p: p.startswith(("assets/media", "assets/fonts")))  # full resend: small files first
 gone = [p for p in state if p not in local]
 for old in (".ftp-deploy-sync-state.json", "style.css"):  # leftovers of the first test upload
     delete(old)
