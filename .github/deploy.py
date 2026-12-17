@@ -110,6 +110,7 @@ todo.sort(key=lambda p: p.endswith(".html"))  # pages last, once their files exi
 gone = [p for p in state if p not in local]
 for old in (".ftp-deploy-sync-state.json", "style.css"):  # leftovers of the first test upload
     delete(old)
+print(f"{len(state)} files in the earlier upload record")
 print(f"{len(local)} files, {len(todo)} to upload, {len(gone)} to delete", flush=True)
 
 for i, p in enumerate(todo, 1):
@@ -124,4 +125,27 @@ for p in gone:
     del state[p]
     print("deleted", p, flush=True)
 save()
+
+
+def fetch(path):
+    buf = io.BytesIO()
+
+    def go():
+        buf.seek(0)
+        buf.truncate()
+        ftp.retrbinary(f"RETR {ROOT}/{path}", buf.write)
+        return buf.getvalue()
+    return retry(go)
+
+
+# Videos must match byte for byte, or browsers refuse to play them
+for p in local:
+    if p.endswith(".mp4"):
+        ok = fetch(p) == local[p]
+        print("video", p, "ok" if ok else "DAMAGED, sending again", flush=True)
+        if not ok:
+            delete(p)
+            put(p, local[p])
+            if fetch(p) != local[p]:
+                raise SystemExit(f"{p} is still damaged on the host")
 print("Upload complete")
