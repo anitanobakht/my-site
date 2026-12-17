@@ -68,12 +68,18 @@ def mkdirs(path):
 
 
 def put(path, data):
+    # The host recompresses images after upload, so their size may shrink.
+    image = path.endswith((".webp", ".png", ".jpg", ".jpeg", ".gif"))
+
     def go():
         ftp.storbinary(f"STOR {ROOT}/{path}", io.BytesIO(data))
-        ftp.voidcmd("TYPE I")
-        size = ftp.size(f"{ROOT}/{path}")
-        if size is not None and size != len(data):
-            raise OSError(f"{path}: sent {len(data)} bytes, server has {size}")
+        for _ in range(4):
+            ftp.voidcmd("TYPE I")
+            size = ftp.size(f"{ROOT}/{path}")
+            if size is None or size == len(data) or (image and size > 0):
+                return
+            time.sleep(1.5)
+        raise OSError(f"{path}: sent {len(data)} bytes, server has {size}")
     retry(go)
 
 
