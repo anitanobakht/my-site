@@ -1,0 +1,115 @@
+"""Upload the site over FTP. Reconnects when the host drops the connection and
+sends only files that changed since the last upload."""
+import ftplib, hashlib, io, json, os, pathlib, time
+
+BASE = "/anitanobakht.cv"
+ROOT = BASE + "/htdocs"
+STATE = BASE + "/.deploy-state.json"          # outside htdocs, so it is not public
+SKIP = {".git", ".github", "README.md"}
+ftp = None
+made = set()
+
+
+def connect():
+    global ftp
+    ftp = ftplib.FTP(os.environ["FTP_SERVER"], timeout=45)
+    ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
+
+
+def retry(fn):
+    global ftp
+    for attempt in range(8):
+        try:
+            if ftp is None:
+                connect()
+            return fn()
+        except (OSError, EOFError, ftplib.error_temp, ftplib.error_proto) as e:
+            print(f"  connection problem ({type(e).__name__}), retrying", flush=True)
+            try:
+                ftp and ftp.close()
+            except Exception:
+                pass
+            ftp = None
+            time.sleep(3 * (attempt + 1))
+    raise SystemExit("Upload failed: the FTP server kept dropping the connection")
+
+
+def read_state():
+    buf = io.BytesIO()
+    try:
+        ftp.retrbinary("RETR " + STATE, buf.write)
+    except ftplib.error_perm:
+        return {}
+    try:
+        return json.loads(buf.getvalue())
+    except ValueError:
+        return {}
+
+
+def save():
+    data = json.dumps(state).encode()
+    retry(lambda: ftp.storbinary("STOR " + STATE, io.BytesIO(data)))
+
+
+def mkdirs(path):
+    parts = path.split("/")[:-1]
+    for i in range(1, len(parts) + 1):
+        d = "/".join(parts[:i])
+        if d in made:
+            continue
+
+        def mk():
+            try:
+                ftp.mkd(f"{ROOT}/{d}")
+            except ftplib.error_perm:
+                pass                          # already there
+        retry(mk)
+        made.add(d)
+
+
+def put(path, data):
+    def go():
+        ftp.storbinary(f"STOR {ROOT}/{path}", io.BytesIO(data))
+        ftp.voidcmd("TYPE I")
+        size = ftp.size(f"{ROOT}/{path}")
+        if size is not None and size != len(data):
+            raise OSError("incomplete upload")
+    retry(go)
+
+
+def delete(path):
+    def go():
+        try:
+            ftp.delete(f"{ROOT}/{path}")
+        except ftplib.error_perm:
+            pass                              # already gone
+    retry(go)
+
+
+local = {}
+for f in sorted(pathlib.Path(".").rglob("*")):
+    if f.is_file() and f.parts[0] not in SKIP:
+        local[f.as_posix()] = f.read_bytes()
+
+state = retry(read_state)
+hashes = {p: hashlib.sha256(d).hexdigest() for p, d in local.items()}
+todo = [p for p in local if state.get(p) != hashes[p]]
+todo.sort(key=lambda p: p.endswith(".html"))  # pages last, once their files exist
+gone = [p for p in state if p not in local]
+for old in (".ftp-deploy-sync-state.json", "style.css"):  # leftovers of the first test upload
+    delete(old)
+print(f"{len(local)} files, {len(todo)} to upload, {len(gone)} to delete", flush=True)
+
+for i, p in enumerate(todo, 1):
+    mkdirs(p)
+    put(p, local[p])
+    state[p] = hashes[p]
+    print(f"[{i}/{len(todo)}] {p}", flush=True)
+    if i % 25 == 0:
+        save()
+for p in gone:
+    delete(p)
+    del state[p]
+    print("deleted", p, flush=True)
+save()
+print("Upload complete")
