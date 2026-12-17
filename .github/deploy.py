@@ -4,7 +4,7 @@ import ftplib, hashlib, io, json, os, pathlib, time
 
 BASE = "/anitanobakht.cv"
 ROOT = BASE + "/htdocs"
-STATE = BASE + "/.deploy-state.json"          # outside htdocs, so it is not public
+STATE = ROOT + "/.deploy-state.json"          # names and checksums of the public files
 SKIP = {".git", ".github", "README.md"}
 ftp = None
 made = set()
@@ -23,7 +23,7 @@ def retry(fn):
             if ftp is None:
                 connect()
             return fn()
-        except (OSError, EOFError, ftplib.error_temp, ftplib.error_proto) as e:
+        except (OSError, EOFError, ftplib.Error) as e:
             print(f"  problem: {type(e).__name__}: {e}; retrying", flush=True)
             try:
                 ftp and ftp.close()
@@ -38,7 +38,8 @@ def read_state():
     buf = io.BytesIO()
     try:
         ftp.retrbinary("RETR " + STATE, buf.write)
-    except ftplib.error_perm:
+    except ftplib.error_perm as e:
+        print("No earlier upload record:", e, flush=True)
         return {}
     try:
         return json.loads(buf.getvalue())
@@ -72,7 +73,12 @@ def put(path, data):
     image = path.endswith((".webp", ".png", ".jpg", ".jpeg", ".gif"))
 
     def go():
-        ftp.storbinary(f"STOR {ROOT}/{path}", io.BytesIO(data))
+        try:
+            ftp.storbinary(f"STOR {ROOT}/{path}", io.BytesIO(data))
+        except ftplib.error_perm:
+            # A recompressed image can't be overwritten, only replaced.
+            ftp.delete(f"{ROOT}/{path}")
+            ftp.storbinary(f"STOR {ROOT}/{path}", io.BytesIO(data))
         for _ in range(4):
             ftp.voidcmd("TYPE I")
             size = ftp.size(f"{ROOT}/{path}")
