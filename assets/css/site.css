@@ -36,3 +36,28 @@ a[data-framer-name="Button"],[data-framer-name="Logo"]{transition:transform .42s
 .qa dd a:hover,.qa dd a:focus-visible{color:#333}
 @media (max-width:1439.98px){.qa dl>div{grid-template-columns:150px 1fr}}
 @media (max-width:809.98px){.qa dl>div{display:block}.qa dt{margin-bottom:2px}}
+
+/* Home hero: tighter spacing so the moving logo strip is fully visible on the first screen */
+.framer-fldzjb .framer-1t33n3e:empty{display:none}
+@media (max-width:809.98px){.framer-Ti4ZF .framer-fldzjb{padding-top:40px;padding-bottom:28px}}
+@media (min-width:810px){.framer-Ti4ZF .framer-fldzjb{padding-top:56px;padding-bottom:64px}}
+@media (min-width:1100px) and (max-width:1439.98px){
+  .framer-Ti4ZF .framer-16wr6s2{flex-wrap:nowrap;width:100%}
+  .framer-Ti4ZF .framer-vwugsd{flex-direction:row;justify-content:space-between;width:100%;gap:40px}
+}
+@media (min-width:1100px) and (max-height:780px){
+  .framer-Ti4ZF .framer-fldzjb{padding-top:36px;padding-bottom:40px}
+  .framer-Ti4ZF .framer-16wr6s2{gap:32px}
+  .framer-Ti4ZF .framer-1bc1czx{padding-top:24px;padding-bottom:24px}
+}
+@media (min-width:810px){
+  [data-framer-name="Logos"]>.ssr-variant{display:none!important}
+  [data-framer-name="Logos"]>.hidden-vb7b0u.hidden-72rtr7{display:contents!important}
+  [data-framer-name="Logos"] [data-ticker]{gap:64px!important}
+  [data-framer-name="Logos"] [data-ticker] .framer-l08wgl{display:flex!important}
+}
+@media (min-width:1440px){
+  .framer-Ti4ZF .framer-1bc1czx{padding-left:0;padding-right:0}
+  .framer-Ti4ZF .framer-13px9g0{flex:1 0 0;width:1px;max-width:none;justify-content:flex-start;padding:4px 0}
+  [data-framer-name="Logos"] [data-ticker]{gap:88px!important}
+}
