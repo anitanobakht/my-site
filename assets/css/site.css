@@ -27,3 +27,12 @@ a[data-framer-name="Button"],[data-framer-name="Logo"]{transition:transform .42s
 .press a:hover span,.press a:focus-visible span{color:#333;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1439.98px){.press{padding-top:120px}.press a{grid-template-columns:150px 1fr}}
 @media (max-width:809.98px){.press{padding-top:96px;display:block}.press h2{margin-bottom:16px}.press a{display:block}.press b,.press span{display:block}}
+.qa dd span{display:inline!important}
+.qa dl{margin:0;border-top:1px solid #e0e0de}
+.qa dl>div{display:grid;grid-template-columns:253px 1fr;column-gap:24px;padding:13px 0;border-bottom:1px solid #e0e0de}
+.qa dt{font-family:"SF Pro Display Semibold","SF Pro Display Semibold Placeholder",sans-serif;font-weight:600;color:#333}
+.qa dd{margin:0}
+.qa dd a{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}
+.qa dd a:hover,.qa dd a:focus-visible{color:#333}
+@media (max-width:1439.98px){.qa dl>div{grid-template-columns:150px 1fr}}
+@media (max-width:809.98px){.qa dl>div{display:block}.qa dt{margin-bottom:2px}}
