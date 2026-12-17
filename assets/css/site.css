@@ -1,0 +1,18 @@
+/* Interactions: hover springs (stiffness 400, damping 30) and the logo ticker */
+html{--vw:390}
+:root{--spring:linear(0,.07,.226,.408,.581,.727,.839,.92,.974,1.006,1.022,1.028,1.028,1.024,1.019,1.014,1.009,1.006,1.003,1.001,1)}
+a[data-framer-name="Button"],[data-framer-name="Logo"]{transition:transform .42s var(--spring),background-color .42s var(--spring)}
+@media (hover:hover){
+  a[data-framer-name="Button"]:hover{transform:translateY(-2px);background-color:#000!important}
+}
+@media (hover:hover) and (min-width:1440px),(hover:hover) and (max-width:809.98px){
+  [data-framer-name="Logos"] [data-framer-name="Logo"]:hover{transform:scale(1.08)}
+}
+[data-ticker]{opacity:1!important;transform:none;width:max-content!important;max-width:none!important}
+[data-ticker].run{animation:ticker var(--t) linear infinite;will-change:transform}
+[data-ticker].run:hover{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(var(--d))}}
+@media (prefers-reduced-motion:reduce){
+  [data-ticker].run{animation:none}
+  a[data-framer-name="Button"],[data-framer-name="Logo"]{transition:none}
+}
