@@ -5,7 +5,7 @@ import ftplib, hashlib, io, json, os, pathlib, time
 BASE = "/anitanobakht.cv"
 ROOT = BASE + "/htdocs"
 STATE = ROOT + "/.deploy-state.json"          # names and checksums of the public files
-SKIP = {".git", ".github", "README.md"}
+SKIP = {".git", ".github", "README.md", "CNAME", ".nojekyll"}
 ftp = None
 made = set()
 
