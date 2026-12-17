@@ -16,3 +16,14 @@ a[data-framer-name="Button"],[data-framer-name="Logo"]{transition:transform .42s
   [data-ticker].run{animation:none}
   a[data-framer-name="Button"],[data-framer-name="Logo"]{transition:none}
 }
+
+/* Press list on the Sip Sec page, in the style of its specs table */
+.press{box-sizing:border-box;width:100%;padding:144px 0 0;display:grid;grid-template-columns:1fr 2fr;column-gap:24px;font:400 17px/1.55 "SF Pro Display Regular","SF Pro Display Regular Placeholder",sans-serif;color:#888}
+.press h2{margin:0;font:600 13px/1.4 "SF Pro Display Semibold","SF Pro Display Semibold Placeholder",sans-serif}
+.press ul{list-style:none;margin:0;padding:0;border-top:1px solid #e0e0de}
+.press li{border-bottom:1px solid #e0e0de}
+.press a{display:grid;grid-template-columns:253px 1fr;column-gap:24px;padding:13px 0;color:inherit;text-decoration:none}
+.press b{font-family:"SF Pro Display Semibold","SF Pro Display Semibold Placeholder",sans-serif;font-weight:600;color:#333}
+.press a:hover span,.press a:focus-visible span{color:#333;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1439.98px){.press{padding-top:120px}.press a{grid-template-columns:150px 1fr}}
+@media (max-width:809.98px){.press{padding-top:96px;display:block}.press h2{margin-bottom:16px}.press a{display:block}.press b,.press span{display:block}}
