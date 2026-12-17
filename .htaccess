@@ -1,10 +1,1 @@
 DirectoryIndex index.html
-
-# Send visitors to the secure version. Temporary (302) until confirmed live.
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-RewriteCond %{HTTPS} !=on [NC]
-RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=302]
-</IfModule>
