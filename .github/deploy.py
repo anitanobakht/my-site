@@ -24,7 +24,7 @@ def retry(fn):
                 connect()
             return fn()
         except (OSError, EOFError, ftplib.error_temp, ftplib.error_proto) as e:
-            print(f"  connection problem ({type(e).__name__}), retrying", flush=True)
+            print(f"  problem: {type(e).__name__}: {e}; retrying", flush=True)
             try:
                 ftp and ftp.close()
             except Exception:
@@ -73,7 +73,7 @@ def put(path, data):
         ftp.voidcmd("TYPE I")
         size = ftp.size(f"{ROOT}/{path}")
         if size is not None and size != len(data):
-            raise OSError("incomplete upload")
+            raise OSError(f"{path}: sent {len(data)} bytes, server has {size}")
     retry(go)
 
 
