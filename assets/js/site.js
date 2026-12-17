@@ -41,12 +41,36 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(buildAll);
 
   // Videos: muted loops that play only while they are on screen
-  const videos = document.querySelectorAll('video');
-  if ('IntersectionObserver' in window && !still) {
-    const io = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) { target.muted = true; target.play().catch(() => {}); }
-      else target.pause();
-    }), { rootMargin: '100px' });
-    videos.forEach(v => io.observe(v));
-  } else if (still) videos.forEach(v => { v.controls = true; });
+  const videos = [...document.querySelectorAll('video')];
+  if (!('IntersectionObserver' in window) || still) {
+    videos.forEach(v => { v.controls = true; });
+    return;
+  }
+  const visible = new Set();
+  const play = v => {
+    if (!visible.has(v) || !v.paused) return;
+    v.muted = v.defaultMuted = true;
+    v.play().catch(() => {});
+  };
+  const io = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) { visible.add(target); play(target); }
+    else { visible.delete(target); target.pause(); }
+  }), { rootMargin: '100px' });
+  videos.forEach(v => {
+    // Try again once data arrives, and reload a file that failed to load
+    ['loadeddata', 'canplay'].forEach(e => v.addEventListener(e, () => play(v)));
+    let tries = 0;
+    v.addEventListener('error', () => {
+      if (tries++ > 2) return;
+      setTimeout(() => {
+        v.src = v.src.split('?')[0] + '?retry=' + Date.now();
+        v.load();
+        play(v);
+      }, 1500 * tries);
+    });
+    io.observe(v);
+  });
+  // Browsers that hold back autoplay allow it after the first touch, click or scroll
+  ['pointerdown', 'touchend', 'scroll'].forEach(e => addEventListener(e, () => videos.forEach(play), { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) videos.forEach(play); });
 })();
