@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="preload" href="/assets/home/is.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="stylesheet" href="/assets/home/style.css?v=1">
+<link rel="stylesheet" href="/assets/home/style.css?v=2">
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://anitanobakht.cv/#anita", "name": "Anita Nobakht", "jobTitle": "Product Designer", "url": "https://anitanobakht.cv/", "sameAs": ["https://www.linkedin.com/in/anita-nobakht/"]}, {"@type": "WebSite", "@id": "https://anitanobakht.cv/#site", "name": "Anita Nobakht", "url": "https://anitanobakht.cv/", "publisher": {"@id": "https://anitanobakht.cv/#anita"}}]}</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
   <a href="#work">Work</a>
   <a href="#contact">Contact</a>
   <a class="cv" href="/resume/">Resume</a>
-  <button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300Z"/></svg></button>
+  <button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300Z"/><g class="sun"><circle cx="10" cy="10" r="3.400"/><path d="M16.20 10.00L17.90 10.00M14.38 14.38L15.59 15.59M10.00 16.20L10.00 17.90M5.62 14.38L4.41 15.59M3.80 10.00L2.10 10.00M5.62 5.62L4.41 4.41M10.00 3.80L10.00 2.10M14.38 5.62L15.59 4.41"/></g></svg></button>
 </nav>
 
 <main id="home">
@@ -82,10 +82,15 @@
       <div class="cap"><b>Service Design Toolkit</b><span>Hamnava</span></div>
       <p>Design thinking tools for the Hamnava team.</p>
     </a>
-    <div class="p soon">
-      <div class="cover"><svg viewBox="0 0 604 254" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path style="fill:var(--cover)" d="M0 0h604v254H0z"/><g transform="rotate(-9 302 150)"><rect x="196" y="38" width="250" height="156" rx="16" style="fill:var(--hero)"/><rect x="176" y="74" width="250" height="156" rx="16" style="fill:var(--main)"/><rect x="156" y="110" width="250" height="156" rx="16" fill="#F4F6F5"/><rect x="180" y="136" width="40" height="28" rx="6" style="fill:var(--accent)"/><rect x="180" y="196" width="130" height="9" rx="4.500" fill="#D9D9D5"/></g></svg></div>
-      <div class="cap"><b>Digipay</b><span class="tag">Coming soon</span></div>
-      <p>A case study from my work in digital payments.</p>
+    <div class="p soon move" id="digipay">
+      <div class="cover ret"><svg viewBox="0 0 620 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="dl"><rect x="250" y="68" width="32" height="32" rx="9"/></clipPath><clipPath id="dc"><rect width="270" height="132" rx="12"/></clipPath></defs>
+        <circle class="disc" cx="310" cy="214" r="158"/>
+        <g class="phone"><rect x="229" y="40" width="162" height="420" rx="30" fill="#fff" stroke="#21101C" stroke-width="6"/><rect x="288" y="51" width="44" height="7" rx="3.500" fill="#21101C"/><image href="/assets/home/digipay.webp" x="250" y="68" width="32" height="32" clip-path="url(#dl)"/><rect x="292" y="74" width="58" height="8" rx="4" fill="#BDB8B3"/><rect x="292" y="88" width="38" height="6" rx="3" fill="#E4E1DA"/><rect x="250" y="118" width="104" height="10" rx="5" fill="#21101C"/><circle cx="262" cy="158" r="8" style="fill:var(--plum)"/><path class="w" d="m258.500 158.3 2.500 2.500 4.500-5"/><rect x="279" y="154" width="78" height="8" rx="4" fill="#DEDBD4"/><circle cx="262" cy="184" r="8" style="fill:var(--plum)"/><path class="w" d="m258.500 184.3 2.500 2.500 4.500-5"/><rect x="279" y="180" width="62" height="8" rx="4" fill="#DEDBD4"/><circle cx="262" cy="210" r="8" style="fill:#E4E1DA"/><rect x="279" y="206" width="72" height="8" rx="4" fill="#DEDBD4"/><rect x="250" y="236" width="120" height="34" rx="17" style="fill:var(--plum)"/><rect x="282" y="249" width="56" height="8" rx="4" fill="#fff"/></g>
+        <g class="sms"><g transform="translate(-30 4)"><path d="M108 78h128a18 18 0 0 1 18 18v36a18 18 0 0 1-18 18H122l-20 16 4-18a18 18 0 0 1-16-18V96a18 18 0 0 1 18-18Z" fill="#fff"/><circle cx="120" cy="114" r="15" style="fill:var(--hero)"/><path d="m113.500 114.500 4.500 4.500 8.500-9.500" fill="none" style="stroke:var(--plum)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><rect x="146" y="100" width="86" height="9" rx="4.500" fill="#21101C"/><rect x="146" y="118" width="60" height="8" rx="4" fill="#DEDBD4"/></g></g>
+        <g class="chq"><g transform="translate(276 196)"><rect width="270" height="132" rx="12" fill="#FBFDFC"/><g clip-path="url(#dc)" fill="none" style="stroke:var(--hero)" stroke-width="1.500"><path d="M0 18C40 2 70 38 118 20S200 4 270 22"/><path d="M0 25C40 9 70 45 118 27S200 11 270 29"/><path d="M0 32C40 16 70 52 118 34S200 18 270 36"/><path d="M0 39C40 23 70 59 118 41S200 25 270 43"/><path d="M0 46C40 30 70 66 118 48S200 32 270 50"/><path d="M0 53C40 37 70 73 118 55S200 39 270 57"/><path d="M0 60C40 44 70 80 118 62S200 46 270 64"/><path d="M0 67C40 51 70 87 118 69S200 53 270 71"/><path d="M0 74C40 58 70 94 118 76S200 60 270 78"/><path d="M0 81C40 65 70 101 118 83S200 67 270 85"/><path d="M0 88C40 72 70 108 118 90S200 74 270 92"/><path d="M0 95C40 79 70 115 118 97S200 81 270 99"/><path d="M0 102C40 86 70 122 118 104S200 88 270 106"/><path d="M0 109C40 93 70 129 118 111S200 95 270 113"/><path d="M0 116C40 100 70 136 118 118S200 102 270 120"/></g><rect x="18" y="18" width="24" height="24" rx="6" style="fill:var(--plum)"/><rect x="51" y="21" width="62" height="8" rx="4" fill="#21101C"/><rect x="51" y="34" width="40" height="6" rx="3" fill="#B9B3B6"/><rect x="18" y="62" width="150" height="2" fill="#B9B3B6"/><rect x="18" y="82" width="112" height="2" fill="#B9B3B6"/><rect x="184" y="50" width="68" height="24" rx="6" fill="#fff" style="stroke:var(--plum)" stroke-width="1.500"/><rect x="194" y="59" width="40" height="6" rx="3" fill="#21101C"/><path d="M184 102c8-16 15-17 12-4-2 9 9-10 14-9s-1 11 6 8 8-9 13-6 6 5 18 0" fill="none" stroke="#21101C" stroke-width="2" stroke-linecap="round"/><path d="M18 114h112" stroke="#8D8589" stroke-width="7" stroke-dasharray="3 3 6 3 2 5"/></g>
+        <g class="back"><circle cx="546" cy="200" r="27" style="fill:var(--plum)"/><path d="M557 210v-6a8 8 0 0 0-8-8h-13m6-7-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
+      <div class="cap"><b>Digipay cheque return</b><span class="tag">Coming soon</span></div>
+      <p>Getting the guarantee cheque back to customers once their loan is paid off.</p>
     </div>
     <div class="p soon">
       <div class="cover"><svg viewBox="0 0 604 254" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path style="fill:var(--cover)" d="M0 0h604v254H0z"/><path d="M0 214C90 206 120 168 190 172S280 118 352 122 450 62 604 46V254H0Z" style="fill:color-mix(in oklab,var(--hero) 45%,var(--cover))"/><path d="M0 214C90 206 120 168 190 172S280 118 352 122 450 62 604 46" fill="none" style="stroke:var(--accent)" stroke-width="3"/><circle cx="352" cy="122" r="8" style="fill:var(--accent)"/></svg></div>
@@ -106,6 +111,6 @@
     <footer><span>© 2026 Anita Nobakht</span><a href="https://www.linkedin.com/in/anita-nobakht/">LinkedIn</a><a href="/resume/">Resume</a><a href="tel:+989217329434">09217329434</a><a href="#about">Back to top</a></footer>
   </div>
 </section>
-<script src="/assets/home/app.js?v=1"></script>
+<script src="/assets/home/app.js?v=2"></script>
 </body>
 </html>

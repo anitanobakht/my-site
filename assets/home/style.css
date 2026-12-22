@@ -19,6 +19,10 @@ h2{font-size:clamp(30px,3.4vw,44px)}
 .nav a[aria-current]{background:var(--pill);color:var(--onpill)}
 .nav button{padding:0 12px}.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .nav .cv:not([aria-current]){color:var(--ink)}
+/* moon by day, sun by night: the icon shows what a press switches to */
+.moon,.sun{transform-origin:10px 10px;transition:transform .5s cubic-bezier(.2,.85,.25,1),opacity .3s}
+.sun,:root[data-theme=dark] .moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-theme=dark] .sun{opacity:1;transform:none}
 /* the menu fills, very quietly, as you move down the page */
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:calc(.25 + var(--p,0)*.75);background:linear-gradient(90deg,color-mix(in srgb,var(--hero) 80%,transparent) calc(var(--p,0)*130% - 30%),transparent calc(var(--p,0)*130%))}
 @media(max-width:760px){.nav{top:12px}.nav{padding:5px;gap:0}.nav a{padding:0 12px;font-size:15px}.nav button{padding:0 10px}.nav .opt{display:none}}
@@ -62,7 +66,7 @@ h1{font-size:clamp(31px,6vw,88px)}h1 span{display:block}
 .cover{position:relative;height:clamp(300px,36vw,510px);border-radius:24px;background:var(--cover);isolation:isolate;clip-path:inset(0 0 0 0 round 24px);transition:clip-path .6s cubic-bezier(.2,.85,.25,1)}
 .p.on{z-index:2}.on .phones,.on .paper{clip-path:inset(-140px -140px 0 -140px round 0px)}
 .cap,.p p{position:relative;z-index:1}
-.soon .cover{height:clamp(180px,17vw,240px)}
+.soon .cover{height:clamp(260px,26vw,374px)}
 .cap{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:space-between;align-items:baseline;margin-top:18px}
 .cap b{font-weight:500;font-size:24px;letter-spacing:-.02em}.cap span{color:var(--soft);font-size:15px;white-space:nowrap}
 .p p{margin:4px 0 0;color:var(--soft);max-width:54ch}
@@ -82,6 +86,21 @@ a.p:hover b{text-decoration-color:var(--accent)}
 .paper img{width:74%;left:13%;top:20%;border-radius:8px;box-shadow:0 14px 34px rgb(50 44 24/.18)}
 .paper .a{transform:rotate(5deg) translate(3%,-6%)}.paper .b{transform:rotate(-4deg) translate(-3%,1%)}.paper .c{transform:rotate(1deg) translateY(8%)}
 .on .paper .a{transform:rotate(12deg) translate(17%,-52%)}.on .paper .b{transform:rotate(-10deg) translate(-19%,-34%)}.on .paper .c{transform:rotate(2deg) translateY(-2%) scale(1.04)}
+/* cheque return: the message comes in, the cheque goes back out */
+.ret g{transform-box:fill-box;transform-origin:center}
+.ret [transform]{transform-box:view-box;transform-origin:0 0}
+.ret .phone,.ret .sms,.ret .chq,.ret .back,.ret .disc{transition:transform .7s cubic-bezier(.2,.85,.25,1)}
+.ret .disc{fill:var(--hero);transform-box:fill-box;transform-origin:center}
+:root[data-theme=dark] .ret .disc{fill:#4A2A40}
+.ret .w{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ret .phone,.ret .sms,.ret .chq{filter:drop-shadow(0 12px 18px rgb(40 34 20/.17))}
+.ret .sms{transform:rotate(-3deg)}.ret .chq{transform:rotate(-6deg)}
+.on .ret .disc{transform:scale(1.1)}.on .ret .phone{transform:translateY(-16px)}
+.on .ret .sms{transform:translate(-22px,-10px) rotate(-8deg) scale(1.05)}
+.on .ret .chq{transform:translate(20px,-12px) rotate(3deg) scale(1.04)}
+.on .ret .back{transform:rotate(-360deg)}
+.soon .cap{gap:8px 12px}
+@media(max-width:760px){.ret>svg{transform:scale(.86);transform-origin:50% 100%;overflow:visible}.on .ret .chq{transform:translate(2px,-12px) rotate(3deg)}}
 /* at night the light leaks out of the card */
 .halo{position:absolute;inset:6% -3% 14%;z-index:-1;border-radius:60px;background:var(--glow,#F5B031);filter:blur(56px);opacity:0;transition:opacity 1.6s}.on .halo{opacity:.62}
 .sip{isolation:isolate}

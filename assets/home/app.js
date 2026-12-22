@@ -41,7 +41,7 @@ if(roles.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInter
 // covers: move on hover or focus; on touch screens, when the cover is mid-screen
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const act=(p,on)=>{p.classList.toggle('on',on);const v=p.querySelector('video');if(v&&!calm)on?v.play().catch(()=>{}):v.pause()};
-const cards=$$('a.p');
+const cards=$$('a.p,.p.move');
 if(matchMedia('(hover:hover)').matches){
   for(const p of cards){p.onpointerenter=()=>act(p,true);p.onpointerleave=()=>act(p,false);p.onfocus=()=>act(p,true);p.onblur=()=>act(p,false)}
 }else{
