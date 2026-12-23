@@ -38,6 +38,13 @@ if(roles.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInter
   old.className='gone';next.className='now';
   setTimeout(()=>{old.className='wait';void old.offsetWidth;old.className=''},900)},5200);
 
+// portrait: a tap (or a key press) switches it, scrolling brings the character back
+const me=$('.me');let meY=0;
+if(me){
+  me.onclick=e=>{if(e.detail&&matchMedia('(hover:hover)').matches)return;me.classList.toggle('on');meY=scrollY};
+  addEventListener('scroll',()=>{if(me.classList.contains('on')&&Math.abs(scrollY-meY)>12)me.classList.remove('on')},{passive:true});
+}
+
 // covers: move on hover or focus; on touch screens, when the cover is mid-screen
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const act=(p,on)=>p.classList.toggle('on',on);
