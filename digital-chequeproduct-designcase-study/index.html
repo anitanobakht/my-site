@@ -22,7 +22,9 @@
 <link rel="preload" href="/assets/home/is.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="/assets/home/style.css?v=8">
-<link rel="stylesheet" href="/assets/case/case.css?v=1">
+<link rel="stylesheet" href="/assets/case/case.css?v=2">
+<link rel="stylesheet" href="/assets/case/cheque/play.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div class="wrap top-line"><a href="/#work"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg>Anita Nobakht, all work</a><button id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="moon" d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300Z"/><g class="sun"><circle cx="10" cy="10" r="3.400"/><path d="M16.20 10.00L17.90 10.00M14.38 14.38L15.59 15.59M10.00 16.20L10.00 17.90M5.62 14.38L4.41 15.59M3.80 10.00L2.10 10.00M5.62 5.62L4.41 4.41M10.00 3.80L10.00 2.10M14.38 5.62L15.59 4.41"/></g></svg></button></div>
@@ -42,31 +44,79 @@
   </div>
 </header>
 
+<section class="play" id="play" aria-label="Write a cheque">
+  <div class="desk">
+    <div class="ask"><h2>Write me a cheque</h2><p class="txt">Sign it, send it, and see where the paper goes.</p></div>
+    <div class="spot">
+      <form class="paper" id="cheque" autocomplete="off">
+        <img class="mark" src="/assets/case/key.svg" alt="">
+        <div class="top"><b>Paper cheque</b><span>For play only</span></div>
+        <p class="to"><span>Pay to</span><i>Anita Nobakht</i></p>
+        <label class="amt"><span>Amount</span><input id="amount" inputmode="numeric" maxlength="13" value="1,000,000"><em>rials</em></label>
+        <label class="from"><span>From</span><input id="who" maxlength="22" placeholder="Your name"></label>
+        <div class="sign"><canvas id="pad" aria-label="Signature area. Draw with a finger or mouse; leave it empty and your name is used."></canvas><span class="hint" id="hint">Sign here</span><button type="button" id="wipe" hidden>Clear</button></div>
+      </form>
+      <div class="next" id="next" hidden>
+        <p class="big" id="say" tabindex="-1" aria-live="polite"></p><p class="more" id="more"></p>
+        <div class="acts2"><button type="button" class="btn" id="cash">Cash it</button><button type="button" class="btn alt" id="ret">Return it</button><button type="button" class="btn" id="again" hidden>Write another</button></div>
+      </div>
+    </div>
+    <button class="btn" id="send" form="cheque">Send the cheque</button>
+  </div>
+  <div class="fone"><div class="scr" id="scr">
+    <img src="/assets/case/cheque/p-top.webp" width="760" height="392" alt="Checkad inbox for received cheques">
+    <div class="list"><div class="slot" id="slot"><div class="fit"><article class="card" id="card" dir="rtl" lang="fa">
+      <span class="st" id="st"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-reg" d="M12 4v10m-4-4 4 4 4-4M4 14v5h16v-5"/><path class="i-ok" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-4 9 3 3 5-6"/><path class="i-no" d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H8"/></svg><span id="stt">ثبت شده</span></span>
+      <p class="h">از: بازدیدکننده‌ی سایت</p><p><span>سری/سریال</span><b>۱۴۰۰/۲۰۶۵۹۸</b></p><p><span>شماره صیاد</span><b>۱۲۳۴۵۶۷۸۹۱۲۳۴۵۶۷</b></p><p><span>مبلغ چک</span><b id="c-amt"></b></p><p><span>واگذارنده</span><b id="c-who"></b></p>
+      <div class="sg"><span>امضا</span><canvas id="c-sg"></canvas></div>
+    </article></div></div><img src="/assets/case/cheque/p-list.webp" width="760" height="1253" alt=""></div>
+  </div></div>
+</section>
+
+<section class="impact swap"><img class="lines" src="/assets/case/key.svg" alt="">
+  <div class="say"><h2>Five errands, moved into the app</h2><p>We tried the existing service, Pichak, in several apps, read the bank’s support reports and interviewed a company signatory.</p></div>
+  <div class="moves" role="table" aria-label="Before and with Checkad"><div class="mv hd" role="row"><span role="columnheader">Task</span><span role="columnheader">Paper and Pichak</span><span role="columnheader">With Checkad</span></div>
+    <div class="mv" role="row"><h3 role="rowheader"><span class="ics"><img src="/assets/case/cheque/i-book.webp" alt="" width="60" height="60" loading="lazy"></span>Get a chequebook</h3><p class="was" role="cell"><span>Slow, with extra work for the branch</span></p><p class="now" role="cell">Ask in the app and follow its status</p></div>
+    <div class="mv" role="row"><h3 role="rowheader"><span class="ics"><img src="/assets/case/cheque/i-digital.webp" alt="" width="60" height="60" loading="lazy"></span>Write a cheque</h3><p class="was" role="cell"><span>On paper, then registered in Pichak</span></p><p class="now" role="cell">Issued in the app, nothing to register after</p></div>
+    <div class="mv" role="row"><h3 role="rowheader"><span class="ics"><img src="/assets/case/cheque/i-find.webp" alt="" width="60" height="60" loading="lazy"></span>Find a cheque</h3><p class="was" role="cell"><span>Each one looked up by its ID number</span></p><p class="now" role="cell">One inbox with search and filters</p></div>
+    <div class="mv" role="row"><h3 role="rowheader"><span class="ics"><img src="/assets/case/cheque/i-cash.webp" alt="" width="60" height="60" loading="lazy"></span>Cash it</h3><p class="was" role="cell"><span>In person, at the bank</span></p><p class="now" role="cell">Pick an account and confirm</p></div>
+    <div class="mv" role="row"><h3 role="rowheader"><span class="ics"><img src="/assets/case/cheque/i-stamp.webp" alt="" width="60" height="60" loading="lazy"></span>Sign for a company</h3><p class="was" role="cell"><span>Many cheques and a hard identity check</span></p><p class="now" role="cell">A separate profile for each company</p></div>
+  </div>
+  <p class="note">This is what the design changes. It is not a measured result.</p>
+</section>
+
 <section>
-  <h2>Paper made every step someone’s errand</h2>
-  <p class="txt">We tried the existing cheque registration service, Pichak, in several apps, read the bank’s support reports and interviewed a company signatory.</p>
-  <div class="pains">
-    <div><span class="ics"><img src="/assets/case/cheque/i-book.webp" alt="" width="60" height="60" loading="lazy"></span><b>Asking for a chequebook</b><p>Slow for the customer and extra work for the branch.</p></div>
-    <div><span class="ics"><img src="/assets/case/cheque/i-paper.webp" alt="" width="60" height="60" loading="lazy"></span><b>Cashing it</b><p>Only in person.</p></div>
-    <div><span class="ics"><img src="/assets/case/cheque/i-find.webp" alt="" width="60" height="60" loading="lazy"></span><b>Knowing where it is</b><p>Each cheque had to be looked up on its own, by its ID number.</p></div>
-    <div><span class="ics"><img src="/assets/case/cheque/i-stamp.webp" alt="" width="60" height="60" loading="lazy"></span><b>Doing it for a company</b><p>Many cheques, several signatories and a hard identity check.</p></div>
+  <h2>A new product that had to feel familiar</h2>
+  <p class="txt">There was no similar product to compare with. I kept the parts of a cheque people already understood and <b>took away what they had to remember.</b></p>
+  <div class="know">
+    <figure><div class="cut"><img src="/assets/case/cheque/u-status.webp" loading="lazy" alt="Two chequebook requests: one approved, one refused with the reason"></div><figcaption><b>Always show where it stands</b>Every request carries a status. A refused one says why.</figcaption></figure>
+    <figure><div class="cut"><img src="/assets/case/cheque/u-inbox.webp" loading="lazy" alt="Cheque inbox with a search field, a filter and one cheque"></div><figcaption><b>Recognise it, don’t remember it</b>People used to keep their own list of cheque numbers. Now every cheque they receive is listed for them.</figcaption></figure>
+    <figure><div class="cut"><img src="/assets/case/cheque/u-book.webp" loading="lazy" alt="A digital chequebook with tabs for blank and issued cheques"></div><figcaption><b>Keep the words people know</b>A chequebook is still a chequebook, with blank and issued cheques inside. Only the paper went.</figcaption></figure>
+    <figure><div class="cut"><img src="/assets/case/cheque/u-act.webp" loading="lazy" alt="Sheet with four cheque actions"></div><figcaption><b>Put the next step on the cheque</b>Cash it, transfer it, change its guarantee or give it back, all from the cheque itself.</figcaption></figure>
   </div>
 </section>
 
 <section>
   <h2>The whole life of a cheque in one place</h2>
   <div class="three screens">
-<figure><img class="ph1 lite" src="/assets/case/cheque/ask.webp" width="640" height="1386" loading="lazy" alt="Chequebook requests marked pending, approved and refused"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-book.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Request</b>Every request shows its status, and the reason if it is refused.</span></figcaption></figure><figure><img class="ph1 lite" src="/assets/case/cheque/inbox.webp" width="640" height="1386" loading="lazy" alt="Inbox of received cheques with search and status labels"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-inbox.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Find</b>Received cheques in one inbox, with search and filters.</span></figcaption></figure><figure><img class="ph1 lite" src="/assets/case/cheque/cash.webp" width="640" height="1386" loading="lazy" alt="Form for cashing a cheque into a chosen account"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-cash.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Cash</b>Pick an account and confirm. No branch visit.</span></figcaption></figure><figure><img class="ph1 lite" src="/assets/case/cheque/back.webp" width="640" height="1386" loading="lazy" alt="Form for returning a cheque, fully or partly"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-back.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Return</b>Bounce the full amount or only part of it.</span></figcaption></figure><figure><img class="ph1 lite" src="/assets/case/cheque/firm.webp" width="640" height="1386" loading="lazy" alt="Company profile screen for a signatory"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-stamp.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Sign for a company</b>A separate profile for each company you sign for.</span></figcaption></figure><figure><img class="ph1 lite" src="/assets/case/cheque/book.webp" width="640" height="1386" loading="lazy" alt="Chequebook with tabs for blank and issued cheques"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-digital.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Write</b>The chequebook keeps blank and issued cheques apart.</span></figcaption></figure>
+<figure><img class="ph1 lite" src="/assets/case/cheque/ask.webp" width="640" height="1386" loading="lazy" alt="Chequebook requests marked pending, approved and refused"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-book.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Request</b>Every request shows its status, and the reason if it is refused.</span></figcaption></figure>
+<figure><img class="ph1 lite" src="/assets/case/cheque/book.webp" width="640" height="1386" loading="lazy" alt="Chequebook with tabs for blank and issued cheques"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-digital.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Write</b>The chequebook keeps blank and issued cheques apart.</span></figcaption></figure>
+<figure><img class="ph1 lite" src="/assets/case/cheque/inbox.webp" width="640" height="1386" loading="lazy" alt="Inbox of received cheques with search and status labels"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-inbox.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Find</b>Received cheques in one inbox, with search and filters.</span></figcaption></figure>
+<figure><img class="ph1 lite" src="/assets/case/cheque/cash.webp" width="640" height="1386" loading="lazy" alt="Form for cashing a cheque into a chosen account"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-cash.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Cash</b>Pick an account and confirm. No branch visit.</span></figcaption></figure>
+<figure><img class="ph1 lite" src="/assets/case/cheque/back.webp" width="640" height="1386" loading="lazy" alt="Form for returning a cheque, fully or partly"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-back.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Return</b>Bounce the full amount or only part of it.</span></figcaption></figure>
+<figure><img class="ph1 lite" src="/assets/case/cheque/firm.webp" width="640" height="1386" loading="lazy" alt="Company profile screen for a signatory"><figcaption class="with-ic"><span class="ics"><img src="/assets/case/cheque/i-stamp.webp" alt="" width="60" height="60" loading="lazy"></span><span><b>Sign for a company</b>A separate profile for each company you sign for.</span></figcaption></figure>
   </div>
 </section>
 
 <section>
   <h2>The rules changed while we were designing</h2>
-  <p class="txt">The central bank was building its side at the same time. When a service changed, the flow had to change with it.</p>
-  <div class="flows">
-    <figure><img src="/assets/case/cheque/flow1.webp" width="2200" height="1022" loading="lazy" alt="First user flow diagram"><figcaption><b>First version, summer 2021</b>Signatures went through a separate app, Hamoon. Issued and received cheques shared one inbox.</figcaption></figure>
-    <figure><img src="/assets/case/cheque/flow2.webp" width="2200" height="1046" loading="lazy" alt="Final user flow diagram"><figcaption><b>Final version, spring 2022</b>Namad, the central bank’s signing service, replaced Hamoon. Issued cheques moved out of the inbox.</figcaption></figure>
+  <p class="txt">The central bank was building its side at the same time. Our reviews with the bank also found gaps in the central bank’s documents, which were fixed in later versions.</p>
+  <div class="lanes">
+<div class="lane"><h3>First version<span>Summer 2021</span></h3><ol><li><span class="ics"><img src="/assets/case/cheque/i-book.webp" alt="" width="60" height="60" loading="lazy"></span><b>Request</b><span>Writing a cheque was a step inside the request</span></li><li><span class="ics"><img src="/assets/case/cheque/i-stamp.webp" alt="" width="60" height="60" loading="lazy"></span><b>Sign</b><span>In Hamoon, a separate app</span></li><li><span class="ics"><img src="/assets/case/cheque/i-inbox.webp" alt="" width="60" height="60" loading="lazy"></span><b>Inbox</b><span>Received and issued cheques together</span></li></ol></div>
+<div class="lane"><h3>Final version<span>Spring 2022</span></h3><ol><li class=ch><span class="ics"><img src="/assets/case/cheque/i-book.webp" alt="" width="60" height="60" loading="lazy"></span><b>Chequebook</b><span>Write cheques here, and see the ones you issued</span></li><li class=ch><span class="ics"><img src="/assets/case/cheque/i-stamp.webp" alt="" width="60" height="60" loading="lazy"></span><b>Sign</b><span>With Namad, the central bank’s service</span></li><li class=ch><span class="ics"><img src="/assets/case/cheque/i-inbox.webp" alt="" width="60" height="60" loading="lazy"></span><b>Inbox</b><span>Only the cheques you received</span></li></ol></div>
   </div>
+  <div class="maps"><figure><img src="/assets/case/cheque/flow1.webp" width="2200" height="1022" loading="lazy" alt="The full first user flow, a large branching diagram"></figure><figure><img src="/assets/case/cheque/flow2.webp" width="2200" height="1046" loading="lazy" alt="The full final user flow, redrawn after the changes"></figure></div>
+  <p class="small">The full user flows behind the two versions.</p>
 </section>
 
 <section>
@@ -95,5 +145,6 @@ theme.onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.set
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('anita.nobakht94@gmail.com');b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('.mail a'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)};
 }
 </script>
+<script src="/assets/case/cheque/play.js?v=1"></script>
 </body>
 </html>
