@@ -123,7 +123,7 @@ a.p:hover b{text-decoration-color:var(--accent)}
 .halo{position:absolute;inset:6% -3% 14%;z-index:-1;border-radius:60px;background:var(--glow,#F5B031);filter:blur(56px);opacity:0;transition:opacity 1.6s}.on .halo{opacity:.62}
 .sip{isolation:isolate}
 .mark{position:absolute;z-index:1;left:clamp(24px,4vw,56px);top:clamp(22px,3.6vw,50px);color:#2A2422;transition:color 1.4s}.on .mark{color:#fff}
-.mark svg{display:block;width:clamp(128px,17vw,240px);height:auto;fill:currentColor}
+.mark svg{display:block;width:clamp(156px,19vw,270px);height:auto;fill:currentColor}
 .sip .cap{margin-top:16px}.sip .cap p{margin:0}
 .cover>svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){.p,.p.big,.next{grid-column:1/-1}.p.big .cover{flex:none}.ban .bt{left:7%}.ban .bt img{width:38px;margin-bottom:6px}.cheque .bt{left:56%;padding-right:4%}.handset{right:8%}.p.big .cover{height:350px}.tool .bt{inset:7% 7% auto}.halo{inset:6% 0 14%}.grid{gap:56px 0}.cover{height:300px}.cap b{font-size:22px}}
