@@ -193,3 +193,6 @@ figcaption{margin-top:20px;line-height:1.5}figcaption b{margin-bottom:4px}
 .lane+.lane li+li::before{background:var(--gold)}.lane li b{display:block;font-weight:600;font-size:18px}.lane li>span:last-child{display:block;margin-top:4px;color:var(--soft);font-size:16px;line-height:1.45}
 .maps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.maps figure{padding:20px;border-radius:24px;background:#F7F4EE}.maps img{display:block;width:100%;height:auto}
 @media(max-width:860px){.lane{grid-template-columns:1fr}}@media(max-width:600px){.lane ol{grid-template-columns:1fr;gap:26px}.lane li{padding-left:62px;min-height:48px}.lane li .ics{position:absolute;left:0;top:0;margin:0}.lane li+li::before{right:auto;left:20px;top:-24px;width:2px;height:22px}.maps{grid-template-columns:1fr}}
+
+.moves .ics img[src*="i-"],.screens .ics img[src*="i-"],.lane .ics img[src*="i-"]{padding:7px}
+@media(max-width:480px){.screens .ics img[src*="i-"]{padding:6px}}
