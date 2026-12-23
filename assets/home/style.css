@@ -200,6 +200,17 @@ a.p:hover b{text-decoration-color:var(--accent)}
 .mail button{min-width:78px;min-height:44px;border:0;border-radius:99px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font:500 15px/1 "Instrument Sans",sans-serif;cursor:pointer}.mail button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .contact footer{display:flex;flex-wrap:wrap;gap:4px 28px;padding-bottom:36px;color:var(--soft);font-size:15px}.contact footer a{padding:8px 0;text-underline-offset:4px;text-decoration-color:var(--line)}.contact footer a:hover{color:var(--ink)}.contact footer span{padding:8px 0;margin-right:auto}
 @media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr);padding-block:32px}.contact footer span{width:100%;order:9}}
+/* digipay: the brand's blue, three real screens, and the cheque that slides out on its way home */
+.p.wide.digi .cover{--g:#0036DB;--t:88%;height:clamp(460px,43vw,600px);background:#0040FF;overflow:hidden}
+.digi .cover>.chev{inset:auto;left:50%;top:-34%;width:92%;height:auto;translate:-50% 0;transition:transform .9s cubic-bezier(.2,.85,.25,1)}.chev path{fill:none;stroke:#1F5AFF;stroke-width:44}
+.p.digi .glass{color:#fff}a.p.digi:hover b{text-decoration-color:#fff}
+.scr{position:absolute;inset:0;--w:clamp(196px,20.500vw,276px)}
+.scr img{left:50%;top:9%;width:var(--w);height:auto;margin-left:calc(var(--w)/-2);border-radius:calc(var(--w)*.12);box-shadow:0 0 0 6px #0B1424,0 30px 60px -18px rgb(0 10 60/.6)}
+.scr .s1{transform:translate(-122%,11%)}.scr .s3{transform:translate(122%,11%)}
+.scr .slip{width:calc(var(--w)*1.12);margin-left:0;top:40%;border-radius:12px;box-shadow:0 22px 44px -14px rgb(0 10 60/.6);transform:translate(8%,0) rotate(-7deg)}
+.on .chev{transform:translateY(-5%)}.on .scr .s2{transform:translateY(-3%)}.on .scr .s1{transform:translate(-126%,6%)}.on .scr .s3{transform:translate(126%,6%)}.on .scr .slip{transform:translate(30%,-12%) rotate(4deg)}
+.p.big .cover{min-height:clamp(360px,36vw,510px)}.next .p.soon{flex:1;display:flex}.next .p.soon .cover{flex:1}
+@media(max-width:760px){.p.wide.digi .cover{height:490px}.digi .cover>.chev{width:150%;top:-8%}.scr{--w:188px}.scr img{top:68px}.scr .slip{top:212px;width:210px;transform:translate(-26%,0) rotate(-7deg)}.on .scr .slip{transform:translate(-20%,-14%) rotate(3deg)}.next .p.soon{flex:none}}
 /* Home, desktop only: calmer heading sizes. Phones, tablets and the resume keep theirs. */
 @media screen and (min-width:1001px){
 #home h1{font-size:clamp(56px,5vw,72px)}
