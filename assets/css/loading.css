@@ -1,0 +1,7 @@
+/* a soft sweep of light where a picture is still on its way */
+.is-loading{background-color:#ECE8E1!important;overflow:hidden}
+.is-loading::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 25%,rgb(255 255 255/.75) 50%,transparent 75%);transform:translateX(-100%);animation:sweep 1.6s ease-in-out infinite}
+.is-loading>img,.is-loading>video{opacity:0}
+.has-loaded>img,.has-loaded>video{opacity:1;transition:opacity .45s ease-out}
+@keyframes sweep{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.is-loading::after{animation:none;transform:none;opacity:.35}.has-loaded>img,.has-loaded>video{transition:none}}
