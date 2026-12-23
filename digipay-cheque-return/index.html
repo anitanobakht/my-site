@@ -36,7 +36,6 @@ dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;pad
 .bars{margin-top:56px;padding:0;list-style:none;counter-reset:b}.bars li{counter-increment:b;display:grid;grid-template-columns:72px 1fr;align-items:baseline;border-top:2px solid #DCE2E9;padding:12px 0;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#3F4D5B;font-size:22px}.bars li:before{content:counter(b);font-size:18px;letter-spacing:0;color:var(--s)}.bars li:nth-child(1){font-size:clamp(34px,5vw,68px);letter-spacing:-.045em;color:var(--b);padding:18px 0 22px;border-color:var(--b)}.bars li:nth-child(1):before{color:var(--b)}.bars li:nth-child(2){font-size:clamp(27px,3vw,40px)}.bars li:nth-child(3){font-size:clamp(25px,2.6vw,34px)}.bars li:nth-child(4){font-size:clamp(23px,2.200vw,29px)}.bars li:nth-child(5){font-size:24px}.bars li:nth-child(6){font-size:20px}
 .note{font-size:15px;color:var(--s);margin-top:20px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}.duo p{background:var(--k);color:#fff;padding:28px;font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.3;letter-spacing:-.015em}
-.also{display:none;font-size:16px;color:var(--s)}@media(max-width:900px){.also{display:block}}
 .ost{border-top:12px solid var(--b)}.card{position:relative;background:#fff;border:2px solid var(--c);border-bottom-width:5px;border-radius:8px;padding:42px 16px 14px;font-weight:600;line-height:1.35;font-size:17px}.card>small{position:absolute;left:-2px;top:-2px;background:var(--c);border-radius:8px 0 8px 0;padding:4px 12px;font-size:13px;font-weight:700;line-height:1.5}
 .bo{--c:var(--bo)}.pc{--c:var(--po)}.oc{--c:var(--op)}
 .over{position:relative;margin-top:72px}.over>svg,.br>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}.over .bo{width:min(340px,80%);margin:0 auto 88px;z-index:1;font-size:20px}.three{display:grid;grid-template-columns:1.9fr 1.25fr 1fr;gap:28px;padding-bottom:250px}.three .card{justify-self:center;width:min(100%,250px);z-index:1}
@@ -57,6 +56,19 @@ path{fill:none;stroke:#A9B4C0;stroke-width:2.5}
 @media(max-width:900px){.hd{grid-template-columns:1fr}.who,.shots,.mt{grid-template-columns:1fr 1fr}.br{grid-template-columns:200px 1fr;column-gap:40px}.br .oc{grid-column:2}.br .ls{grid-column:2;margin:-14px 0 14px 24px}}
 @media(max-width:640px){body{font-size:17px}dl{grid-template-columns:1fr 1fr}.top>svg{width:120vw;right:-34%;top:9%}.path{grid-template-columns:1fr}.path li{padding:8px 0 0 80px;min-height:88px}.path li:before{left:30px;right:auto;top:0;bottom:0;width:4px;height:auto}.ic{position:absolute;left:0;top:0;width:64px;height:64px;margin:0}.ic svg{width:36px;height:36px}.bars li{grid-template-columns:36px 1fr}.duo,.shots,.mt{grid-template-columns:1fr}.who{gap:10px}.who li{padding:16px;font-size:17px;min-height:170px}.slot{aspect-ratio:auto;height:240px}
 .three{gap:8px;padding-bottom:190px;grid-template-columns:1.3fr 1.05fr 1fr}.three .card{padding:32px 8px 8px;font-size:14px}.three .card>small{font-size:13px;padding:2px 7px}.br{display:block;padding-left:26px}.br>.pc{margin-left:-26px}.br .oc{margin-top:28px}.br .ls{margin:10px 0 0 26px}.own{flex-direction:column}.own li{flex:none;min-height:0;flex-direction:row;align-items:center;width:calc(40% + var(--n)*4.6%)}.own b{font-size:28px}}
+.peek{position:relative;margin-top:110px;height:calc(var(--y,300px) + 330px + var(--pull,0px));transition:height .55s cubic-bezier(.3,1.5,.5,1)}.peek.drag{transition:none}.veil{height:100%;overflow:hidden;-webkit-mask:linear-gradient(#000 var(--y,300px),#000c calc(var(--y,300px) + 120px),#0006 calc(100% - 90px),#0000);mask:linear-gradient(#000 var(--y,300px),#000c calc(var(--y,300px) + 120px),#0006 calc(100% - 90px),#0000)}.veil .br{margin-top:0}.br>.pc{grid-row:1/span 2}
+.no{filter:blur(var(--f));user-select:none}.no i{display:block;height:11px;border-radius:6px;background:#3F4D5B;margin:6px 0}.no.card>small{width:92px;height:24px}.sol.no i+i{height:8px;opacity:.6}
+.hem{position:absolute;inset:auto 0 0;border-top:4px solid var(--b);height:0;display:flex;justify-content:center}.tab{flex:none;align-self:flex-start;display:grid;justify-items:center;gap:1px;border:0;background:var(--b);color:#fff;font:inherit;font-size:16px;line-height:1.35;padding:10px 34px 12px;border-radius:0 0 26px 26px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.tab:active{cursor:grabbing}.tab b{font-size:20px;letter-spacing:-.015em}.tab:hover{background:#0036DB}.gr{width:44px;height:5px;border-radius:3px;background:#ffffff80;margin-bottom:7px}.tab svg{width:24px;height:24px;margin-top:4px;animation:nod 1.8s ease-in-out infinite}.tab path{stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@keyframes nod{50%{transform:translateY(5px)}}
+.ost{padding-bottom:calc(clamp(64px,8vw,120px) + 116px)}
+.tab:focus-visible,.ok1:focus-visible,.chq:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#nda{border:0;border-radius:32px;padding:28px 36px 36px;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 24px);text-align:center;color:var(--ink);background:#fff;overflow:auto}#nda::backdrop{background:#0B1424b8}#nda[open]{animation:up .45s cubic-bezier(.3,1.5,.5,1)}@keyframes up{from{transform:translateY(50px) scale(.92);opacity:0}}#nda h3{font-size:34px;letter-spacing:-.035em;line-height:1.1;margin:10px 0 12px}#nda p{color:var(--s);text-wrap:pretty}
+.ok1{margin-top:24px;border:0;border-radius:99px;background:var(--b);color:#fff;font:600 18px/1 IS,sans-serif;padding:17px 34px;cursor:pointer}.ok1:hover{background:#0036DB}
+.chq{position:relative;display:block;width:100%;max-width:340px;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;border-radius:20px}.chq svg{display:block;width:100%;overflow:visible}.lg1 path,.arm path{stroke:#141B24;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.stamp{transform-box:fill-box;transform-origin:center;transform:rotate(11deg)}.body,.arm{transform-box:view-box;transform-origin:180px 200px}
+#nda[open] .zip{animation:zip .7s .35s ease-in-out backwards}@keyframes zip{from{transform:translateX(-92px)}}#nda[open] .teeth{stroke-dasharray:none;animation:teeth .7s .35s ease-in-out backwards}@keyframes teeth{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#nda[open] .stamp{animation:st .35s 1.15s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes st{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
+.nope .body{animation:no .5s}@keyframes no{20%,60%{transform:rotate(-5deg)}40%,80%{transform:rotate(5deg)}}.nope .a1{animation:no .5s}.nope .a2{animation:no .5s reverse}
+.say{position:absolute;left:0;top:-4px;background:var(--ink);color:#fff;font:600 17px/1 IS,sans-serif;padding:11px 16px;border-radius:18px 18px 4px 18px;opacity:0;transition:opacity .15s}.say.on{opacity:1}
+@media(max-width:900px){.peek{height:calc(var(--y,300px) + 300px + var(--pull,0px))}}@media(max-width:640px){.peek{margin-top:80px}#nda{padding:22px 22px 28px}#nda h3{font-size:29px}.br>.pc{position:relative}}
+@media(prefers-reduced-motion:reduce){.peek{transition:none}.tab svg,#nda *,#nda[open],#nda[open] *{animation:none!important}}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}.bar a{color:#fff;font-weight:600;font-size:17px;text-decoration:none;padding:10px 0}.bar a:hover,.foot a:hover{text-decoration:underline}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:18px;font-size:17px;font-weight:600}.foot a{color:var(--b);padding:6px 0;text-decoration:none}
 </style></head><body>
 <div class="top"><svg viewBox="0 0 256 200" aria-hidden="true"><path d="M58 149.500 114 93Q128 79 142 93l56 56.500" style="stroke:#1F5AFF;stroke-width:44"/></svg><div class="w"><div class="bar"><span class="logo"><img src="/assets/home/digipay.webp" alt="">Digipay</span><a href="/#work">All work</a></div><h1>Some cheques never went home.</h1><p class="t">Customers had paid off their loans. Their guarantee cheques were ready to go home. This is how we found out why so many never left, and what it would take to return them.</p><dl><div><dt>Company</dt><dd>Digipay, fintech</dd></div><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Team</dt><dd>Product design</dd></div><div><dt>Focus</dt><dd>Discovery to solution design</dd></div></dl></div></div>
@@ -68,9 +80,20 @@ path{fill:none;stroke:#A9B4C0;stroke-width:2.5}
 
 <section class="w"><div class="hd"><h2>Then we counted</h2><div><p class="t">Interviews told us what the reasons were, not how common they were. So we sent a survey to customers who had received the message and not booked. Hundreds answered.</p><p class="t">Technical problems came close to the bottom. The message itself was at the top.</p></div></div><ol class="bars" id="bars"></ol><p class="note">In order, from the most common reason to the least. Related reasons are grouped.</p><div class="duo"><p>What people asked for most: a text from a sender they could recognise by name.</p><p>What suited them least: going to a branch to collect it.</p></div></section>
 
-<div class="ost"><section class="w"><div class="hd"><h2>The opportunity solution tree</h2><div><p class="t">By now we had a long list of problems and a longer list of ideas. The tree gave every idea a place: it had to answer a problem we had heard, and that problem had to move an outcome the business cared about.</p><p class="t">One goal, three outcomes, and every idea tied to a problem somebody told us about. This is an edited version of the original.</p></div></div>
+<div class="ost"><section class="w"><div class="hd"><h2>Opportunity solution tree (OST)</h2><div><p class="t">By now we had a long list of problems and a longer list of ideas. We used an opportunity solution tree to sort them. Each problem became an opportunity, placed under the outcome it could move, and each opportunity got its own solutions.</p><p class="t">One goal, three outcomes, and every solution tied to a problem somebody told us about. The shape below is an edited version of the original.</p></div></div>
 <div class="over" id="over"><svg aria-hidden="true"></svg><div class="card bo"><small>Business outcome</small>Lower operating costs</div><div class="three" id="three"></div></div><div class="lg" id="lg"></div>
-<div id="brs"></div></section></div>
+<div class="peek" id="peek"><div class="veil"><div id="brs"></div></div><div class="hem"><button type="button" class="tab" id="tab" aria-haspopup="dialog"><span class="gr" aria-hidden="true"></span><b>The rest is under here</b><span>Pull down or tap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg></button></div></div>
+<dialog id="nda" aria-labelledby="ndat" aria-describedby="ndad"><button type="button" class="chq" id="chq" aria-label="Ask the cheque anyway"><svg viewBox="0 0 360 250" aria-hidden="true">
+<g class="lg1"><path d="M138 196v32h-14M222 196v32h14"/></g>
+<g class="arm a1"><path d="M52 128C26 132 20 152 30 170"/></g><g class="arm a2"><path d="M308 128c26 4 32 24 22 42"/></g>
+<g class="body"><rect x="48" y="40" width="264" height="160" rx="16" fill="#DCE8FF" stroke="#141B24" stroke-width="5"/>
+<path d="M64 184q16-16 32 0t32 0 32 0 32 0 32 0 32 0 32 0" style="stroke:#A9C3FF;stroke-width:3"/><path d="M64 62h64M64 74h38" style="stroke:#7FA4FF;stroke-width:6;stroke-linecap:round"/><rect x="244" y="56" width="50" height="22" rx="5" fill="#fff" stroke="#7FA4FF" stroke-width="3"/>
+<ellipse cx="112" cy="134" rx="14" ry="8" fill="#FFB3C7"/><ellipse cx="248" cy="134" rx="14" ry="8" fill="#FFB3C7"/>
+<g class="eyes"><circle cx="144" cy="108" r="21" fill="#fff" stroke="#141B24" stroke-width="4"/><circle cx="216" cy="108" r="21" fill="#fff" stroke="#141B24" stroke-width="4"/><g id="pup"><circle cx="144" cy="108" r="10" fill="#141B24"/><circle cx="216" cy="108" r="10" fill="#141B24"/><circle cx="148" cy="104" r="3.500" fill="#fff"/><circle cx="220" cy="104" r="3.500" fill="#fff"/></g></g>
+<path d="M134 154h92" style="stroke:#141B24;stroke-width:5;stroke-linecap:round"/><path class="teeth" d="M140 146v16M150 146v16M160 146v16M170 146v16M180 146v16M190 146v16M200 146v16M210 146v16M220 146v16" style="stroke:#141B24;stroke-width:4;stroke-linecap:round"/>
+<g class="zip"><rect x="218" y="145" width="17" height="18" rx="4" fill="#FFC83D" stroke="#141B24" stroke-width="3.500"/><rect x="222" y="163" width="9" height="19" rx="4.500" fill="#FFC83D" stroke="#141B24" stroke-width="3.500"/></g></g>
+<g class="stamp"><rect x="246" y="12" width="98" height="46" rx="8" fill="#fff" stroke="#D92D3A" stroke-width="5"/><text x="295" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="#D92D3A" letter-spacing="2">NDA</text></g></svg><span class="say" id="say" aria-live="polite"></span></button>
+<h3 id="ndat">My lips are zipped.</h3><p id="ndad">The rest of this tree is under an NDA, so I can’t show it here. This cheque has seen all of it, and it isn’t talking either.</p><form method="dialog"><button class="ok1" autofocus>Fair enough</button></form></dialog></section></div>
 
 <div class="ch"><section class="w"><div class="hd"><h2>What the tree made obvious</h2><div><p class="t">Half of the opportunities here sit before anyone opens the link. Redesigning the booking page on its own would have left all of them untouched.</p><p class="t">And almost half of the solutions live outside that page: in the loan, in the app, at the door. Colouring the tree by where a solution lives shows how much of the experience happens somewhere else.</p></div></div><ul class="own" id="own"></ul></section></div>
 
@@ -90,38 +113,20 @@ path{fill:none;stroke:#A9B4C0;stroke-width:2.5}
 </section></div>
 
 <section class="w"><div class="hd"><h2>How we would know</h2><p class="t">Every outcome needs a signal to watch, so the next round of decisions does not depend on opinion.</p></div><ul class="mt"><li><b>The link gets opened</b><span>Verification codes sent, since each one means somebody tapped the link.</span></li><li><b>The booking gets finished</b><span>The share of people who start and reach the end.</span></li><li><b>The cheque arrives</b><span>Fewer deliveries sent back.</span></li><li><b>The customer is satisfied</b><span>A short rating after every return.</span></li></ul></section>
-<div class="foot"><div class="w"><nav aria-label="More"><a href="/#work">All work by Anita Nobakht</a><a href="/digital-chequeproduct-designcase-study/" target="_blank" rel="noopener">Next: Digital Cheque</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a></nav><p>My own account of work I did at Digipay. Findings are described in general terms, the tree is edited, the idea screens are visualisations, and every name, number and cheque on them is made up. Digipay's name and logo belong to Digipay.</p></div></div>
+<div class="foot"><div class="w"><nav aria-label="More"><a href="/#work">All work by Anita Nobakht</a><a href="/digital-chequeproduct-designcase-study/" target="_blank" rel="noopener">Next: Digital Cheque</a><a href="/resume/">Resume</a><a href="/#contact">Contact</a></nav><p>My own account of work I did at Digipay. Findings are described in general terms, the tree is edited and only partly shown, the idea screens are visualisations, and every name, number and cheque on them is made up. Digipay's name and logo belong to Digipay.</p></div></div>
 <script>{
 const $=i=>document.getElementById(i);
 const sh=['M0 0h22v22H0zM22 22h22v22H22z','M0 0h44v44H22V22H0z','M11 0h22v44H11z','M0 22h22V0h22v44H0z','M0 0h22v44H0zM22 0h22v22H22z','M0 0h44v22H22v22H0z','M0 11h44v22H0z','M22 0h22v22H22zM0 22h22v22H0z'];
 $('who').innerHTML=['Needs someone to help with anything digital','Does not have a postal code to hand','Got stopped by an error','Hopes to use the same cheque for the next loan','Does not trust links in messages','Saw it at a busy moment, then forgot','Never knew the cheque comes back','Missed the delivery, then got the same message again'].map((t,i)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${sh[i]}" style="fill:var(--b);stroke:none"/></svg>${t}</li>`).join('');
 $('bars').innerHTML=['Lost or never saw the message','Had no time','Could not meet a delivery condition','Misunderstood what happens to the cheque','Did not trust the message','Hit a technical problem'].map(t=>`<li>${t}</li>`).join('');
 const T={b:['Words and flow','#CCEAFF'],c:['Loan journey','#E6D0EC'],s:['Inside the app','#DCEFC8'],u:['Delivery','#D5D9DD']};
-const D=[['More people open the booking link',[
-['The message gets lost among others, or is seen too late',['b','Send at a quieter time'],['b','Make each reminder look different']],
-['The message or the link feels unsafe',['b','A named sender, “Digipay”']],
-['Removed',['b','Removed']],
-['Removed',['c','Removed']],
-['Removed',['c','Removed']],
-['Removed',['s','Removed']],
-['Removed',['c','Removed']],
-['Removed',['b','Removed']],
-['Removed',['s','Removed']]]],
-['More people finish booking',[
-['Removed',['b','Removed'],['c','Removed']],
-['Removed',['b','Removed'],['b','Removed']],
-['Removed',['b','Removed'],['b','Removed']],
-['Removed',['b','Removed'],['c','Removed']],
-['Removed',['b','Removed']]]],
-['Fewer cheques come back',[
-['Removed',['s','Removed']],
-['Removed',['u','Removed']],
-['Removed',['u','Removed']],
-['Removed']]]];
+const D=[['More people open the booking link',['bb','b','b','c','c','s','c','b','s']],['More people finish booking',['bc','bb','bb','bc','b']],['Fewer cheques come back',['s','u','u','']]];
+const O=[['The message gets lost among others, or is seen too late','Send at a quieter time','Make each reminder look different'],['The message or the link feels unsafe','A named sender, “Digipay”']];
 $('three').innerHTML=D.map(d=>`<div class="card pc"><small>Outcome</small>${d[0]}</div>`).join('');
 $('lg').innerHTML=`<span style="--c:var(--op)"><i style="border-radius:50%"></i>Opportunity</span>`+Object.values(T).map(t=>`<span style="--c:${t[1]}"><i></i>${t[0]} solution</span>`).join('');
-$('brs').innerHTML=D.map((d,p)=>`<div class="br" id="b${p}" style="--k:${d[1].length}"><svg aria-hidden="true"></svg><div class="card pc"><small>Product outcome</small>${d[0]}</div>${d[1].map(o=>`<div class="card oc"><small>Opportunity</small>${o[0]}</div><div class="ls">${o.slice(1).map(s=>`<div class="sol" style="--c:${T[s[0]][1]}">${s[1]}<small>${T[s[0]][0]}</small></div>`).join('')}${o.length<2?`<p class="also">Removed</p>`:''}</div>`).join('')}</div>`).join('');
-const n={};D.forEach(d=>d[1].forEach(o=>o.slice(1).forEach(s=>n[s[0]]=(n[s[0]]||0)+1)));
+const bar=(...w)=>w.map(x=>`<i style="width:${x}%"></i>`).join('');
+$('brs').innerHTML=`<div class="br" id="b0"><svg aria-hidden="true"></svg><div class="card pc"><small>Product outcome</small>${D[0][0]}</div>${O.map(([o,...k])=>`<div class="card oc"><small>Opportunity</small>${o}</div><div class="ls">${k.map(t=>`<div class="sol" style="--c:${T.b[1]}">${t}<small>${T.b[0]}</small></div>`).join('')}</div>`).join('')}${[[88,46],[72],[94,30],[64],[80,52],[70],[86]].map((w,i)=>`<div class="card oc no" aria-hidden="true" style="--f:${3+i}px"><small></small>${bar(...w)}</div><div class="ls" aria-hidden="true"><div class="sol no" style="--f:${3+i}px;--c:${T['bccsbcs'[i]][1]}">${bar(48+i*13%35,30)}</div></div>`).join('')}</div>`;
+const n={};D.forEach(d=>[...d[1].join('')].forEach(k=>n[k]=(n[k]||0)+1));
 $('own').innerHTML=Object.entries(T).map(([k,t])=>`<li style="--n:${n[k]};--c:${t[1]}"><b>${n[k]}</b>${t[0]}</li>`).join('');
 const R=(e,o)=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top,x:r.left-o.left+r.width/2,y:r.top-o.top+r.height/2}};
 function draw(){
@@ -129,12 +134,22 @@ const ov=$('over'),o=ov.getBoundingClientRect(),g=R(ov.querySelector('.bo'),o),H
 const v=(x,y,X,Y)=>{const m=(y+Y)/2;return`<path d="M${x} ${y}C${x} ${m} ${X} ${m} ${X} ${Y}"/>`};
 const cs=[...$('three').children].map(c=>R(c,o)),cols=getComputedStyle($('three')).gridTemplateColumns.split(' ').map(parseFloat),gp=parseFloat(getComputedStyle($('three')).columnGap);let x0=0,dots='';
 D.forEach((d,p)=>{const c=cs[p];a+=v(g.x,g.b,c.x,c.t);const w=cols[p],k=d[1].length,oy=H-(small?110:130),sy=H-24;
-d[1].forEach((q,i)=>{const X=x0+w*(i+.5)/k;a+=v(c.x,c.b,X,oy);const m=q.length-1,u=w/k;q.slice(1).forEach((s,j)=>{const Z=X+(j-(m-1)/2)*Math.min(26,u/Math.max(m,1)*.92),z=small?8:20;a+=v(X,oy,Z,sy);dots+=`<rect x="${Z-z/2}" y="${sy-z/2}" width="${z}" height="${z*1.4}" fill="${T[s[0]][1]}" stroke="#1F2D3A" stroke-width="1"/>`});
+d[1].forEach((q,i)=>{const X=x0+w*(i+.5)/k;a+=v(c.x,c.b,X,oy);const m=q.length,u=w/k;[...q].forEach((s,j)=>{const Z=X+(j-(m-1)/2)*Math.min(26,u/Math.max(m,1)*.92),z=small?8:20;a+=v(X,oy,Z,sy);dots+=`<rect x="${Z-z/2}" y="${sy-z/2}" width="${z}" height="${z*1.4}" fill="${T[s][1]}" stroke="#1F2D3A" stroke-width="1"/>`});
 if(p==2&&i==3){const Y=x0+w*2.5/k;a+=v(X,oy,Y,sy)}
 dots+=`<circle cx="${X}" cy="${oy}" r="${small?5:12}" fill="#8DEBB4" stroke="#1F2D3A"/>`});x0+=w+gp});
 ov.querySelector('svg').innerHTML=a+dots;
-D.forEach((d,p)=>{const b=$('b'+p),o=b.getBoundingClientRect(),h=R(b.querySelector('.pc'),o),flat=innerWidth<=640;let a='';const ops=[...b.querySelectorAll('.oc')],ls=[...b.querySelectorAll('.ls')];
+const b=$('b0'),q0=b.getBoundingClientRect(),h=R(b.querySelector('.pc'),q0),flat=innerWidth<=640,ops=[...b.querySelectorAll('.oc')],ls=[...b.querySelectorAll('.ls')];a='';
 const e=(x,y,X,Y)=>{const m=(x+X)/2;return`<path d="M${x} ${y}C${m} ${y} ${m} ${Y} ${X} ${Y}"/>`},el=(x,y,X,Y)=>`<path d="M${x} ${y}V${Y-10}Q${x} ${Y} ${x+10} ${Y}H${X}"/>`;
-ops.forEach((q,i)=>{const r=R(q,o);a+=flat?el(8,h.b,r.l,r.y):e(h.r,h.y,r.l,r.y);let kids=[...ls[i].querySelectorAll('.sol')];const sh=p==2&&i==3&&innerWidth>900;if(sh)kids=[...ls[2].children];kids.forEach(s=>{const z=R(s,o);a+=innerWidth<=900?el(r.l+10,r.b,z.l,z.y):e(r.r,r.y,z.l,z.y)})});b.querySelector('svg').innerHTML=a})}
+ops.forEach((q,i)=>{const r=R(q,q0);a+=flat?el(8,h.b,r.l,r.y):e(h.r,h.y,r.l,r.y);[...ls[i].children].forEach(s=>{const z=R(s,q0);a+=innerWidth<=900?el(r.l+10,r.b,z.l,z.y):e(r.r,r.y,z.l,z.y)})});b.querySelector('svg').innerHTML=a;
+peek.style.setProperty('--y',Math.ceil(Math.max(R(ops[1],q0).b,R(ls[1],q0).b,h.b)+8)+'px')}
+const peek=$('peek'),tab=$('tab'),nda=$('nda'),pull=v=>peek.style.setProperty('--pull',v+'px');let from=null,far=0;
+const open=()=>{pull(0);if(!nda.open)nda.showModal()};
+tab.onpointerdown=e=>{if(e.button)return;from=e.clientY;far=0;tab.setPointerCapture(e.pointerId);peek.classList.add('drag')};
+tab.onpointermove=e=>{if(from===null)return;const d=Math.max(0,e.clientY-from);far=Math.max(far,d);pull(170*(1-Math.exp(-d/170)))};
+tab.onpointerup=tab.onpointercancel=e=>{if(from===null)return;from=null;peek.classList.remove('drag');pull(0);if(e.type=='pointerup'&&far>45)setTimeout(open,180)};
+tab.onclick=()=>{if(far>6){far=0;return}pull(60);setTimeout(open,240)};
+nda.onclick=e=>{if(e.target==nda){const r=nda.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)nda.close()}};
+nda.onpointermove=e=>{const r=$('chq').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.43,l=Math.hypot(x,y)||1,k=Math.min(9,l/12);$('pup').setAttribute('transform',`translate(${x/l*k} ${y/l*k})`)};
+const no=['Mm-mm.','Nope.','Nice try.','Still no.'];let c=0,tm;$('chq').onclick=()=>{const q=$('chq'),t=$('say');q.classList.remove('nope');void q.offsetWidth;q.classList.add('nope');t.textContent=no[c++%no.length];t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1400)};
 const ro=new ResizeObserver(draw);ro.observe(document.body);document.fonts.ready.then(draw);
 }</script></body></html>
