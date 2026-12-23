@@ -196,3 +196,7 @@ figcaption{margin-top:20px;line-height:1.5}figcaption b{margin-bottom:4px}
 
 .moves .ics img[src*="i-"],.screens .ics img[src*="i-"],.lane .ics img[src*="i-"]{padding:7px}
 @media(max-width:480px){.screens .ics img[src*="i-"]{padding:6px}}
+
+/* next card with one landscape picture */
+.nextup.land .pics{margin-block:0}.nextup.land .pics img:nth-child(n){width:clamp(260px,32vw,440px);aspect-ratio:16/9;object-fit:cover;margin:0}
+@media(max-width:860px){.nextup.land .pics img:nth-child(n){width:100%;max-width:440px}}

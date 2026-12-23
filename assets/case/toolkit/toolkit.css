@@ -1,0 +1,23 @@
+/* Hamnava's own colours: orange first, then the toolkit's four stage colours */
+:root{--gold:#F08A1D;--accent:#F08A1D;--btn:#2A211B;--pill:#2A211B;--ink:#2A211B;--heroink:#2A211B;--soft:#6B5F56;--line:#EBE3DA;--cover:#FFF5E8;--o:#F9A03F;--b:#5DB0DB;--y:#F6E04B;--g:#A5D04E}
+:root[data-theme=dark]{--canvas:#17130F;--ink:#F8F2EA;--heroink:#F8F2EA;--soft:#C6B9AC;--line:#3A3028;--card:#272019;--cover:#272019;--btn:#F9A03F;--pill:#F9A03F}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.o{--c:var(--o)}.b{--c:var(--b)}.y{--c:var(--y)}.g{--c:var(--g)}
+
+.sheets{position:relative;aspect-ratio:1/.86}.sheets img{position:absolute;width:88%;height:auto;border-radius:14px;box-shadow:0 1px 0 rgb(60 40 20/.08),0 26px 50px -22px rgb(60 40 20/.45)}
+.sheets img:nth-child(1){right:-2%;top:0;transform:rotate(3deg)}.sheets img:nth-child(2){left:0;bottom:0;transform:rotate(-3deg)}
+@media(hover:hover){.sheets img{transition:transform .5s cubic-bezier(.2,.9,.3,1)}.sheets:hover img:nth-child(1){transform:translate(1%,-4%) rotate(5deg)}.sheets:hover img:nth-child(2){transform:translate(-1%,4%) rotate(-5deg)}}
+.map4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;margin-top:clamp(48px,5vw,76px)}
+.stage4 svg{display:block;width:100%;height:clamp(96px,11vw,150px)}.stage4 path{fill:var(--c);fill-opacity:.5}.stage4 h3{margin:28px 0 0;font-size:24px;font-weight:500;letter-spacing:-.02em}.stage4 p{margin:6px 0 0;color:var(--soft)}
+.stage4 ol{display:grid;gap:12px;margin:24px 0 0;padding:0 12px 0 0;list-style:none;font-size:17px;line-height:1.3}.stage4 li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;color:var(--soft)}
+.stage4 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);font:500 14px/1 inherit;font-family:inherit;font-style:normal}.stage4 .mine{color:var(--ink);font-weight:500}.stage4 .mine i{background:var(--c);color:#2A211B;box-shadow:none}
+.anat{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:center;margin-top:clamp(48px,5vw,76px)}
+.sheet{position:relative;padding:clamp(14px,2.6vw,36px);border-radius:28px;background:var(--cover)}.sheet::after{content:none}.pinned{position:relative}.sheet img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -22px rgb(60 40 20/.5)}
+.sheet{--p:clamp(14px,2.6vw,36px)}.sheet i{position:absolute;display:grid;place-items:center;width:28px;height:28px;margin:-14px;border-radius:50%;background:#2A211B;color:#fff;font:600 14px/1 inherit;font-family:inherit;font-style:normal;box-shadow:0 0 0 4px #fff}
+.anat ol{display:grid;gap:22px;margin:0;padding:0;list-style:none;counter-reset:a}.anat li{position:relative;padding-left:44px;color:var(--soft);font-size:16px;line-height:1.5;counter-increment:a}.anat li::before{content:counter(a);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--canvas,#fff);font-weight:600;font-size:14px}.anat li b{display:block;color:var(--ink);font-weight:600;font-size:17px}
+.then{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(36px,4vw,56px)}.then img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 14px 30px -20px rgb(60 40 20/.4)}
+.shelf{display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px);margin-top:clamp(48px,5vw,76px);padding:0 clamp(12px,2vw,28px);border-bottom:10px solid var(--cover);box-shadow:0 1px 0 var(--line)}.shelf img{flex:var(--r,1) 1 0;min-width:0;height:auto;border-radius:4px 4px 0 0;box-shadow:0 0 0 1px rgb(60 40 20/.08),0 14px 26px -14px rgb(60 40 20/.45)}
+@media(hover:hover){.shelf img{transition:transform .35s cubic-bezier(.2,.9,.3,1)}.shelf img:hover{transform:translateY(-12px)}}
+.nextup .lines{display:none}
+@media(max-width:860px){.anat{grid-template-columns:minmax(0,1fr)}.then{grid-template-columns:1fr 1fr}.map4{grid-template-columns:1fr 1fr;row-gap:52px}}
+@media(max-width:560px){.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:22px 14px;border:0;box-shadow:none;padding:0}.shelf img{width:100%;border-radius:4px}.stage4 ol{font-size:16px}.stage4 li{gap:9px}.sheet{margin-inline:-8px;border-radius:20px}.sheet i{width:22px;height:22px;margin:-11px;font-size:12px;box-shadow:0 0 0 2px #fff}}
