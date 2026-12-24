@@ -5,19 +5,20 @@
 .cards ul.pr-track{display:flex;margin:0;padding:0;border:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pr-track::-webkit-scrollbar{display:none}
 .cards .pr-track li{flex:0 0 100%;box-sizing:border-box;min-width:0;padding:4px 20px;scroll-snap-align:start;scroll-snap-stop:always;border:0}
-.cards .pr-track a{display:block;padding:0;color:#767676}
+.cards .pr-track a{display:flex;flex-direction:column;height:100%;padding:0;color:#767676}
 .cards .pr-win{display:block;overflow:hidden;border-radius:12px;background:#e9e6e0;box-shadow:0 0 0 1px rgb(60 45 30/.14),0 18px 28px -18px rgb(60 45 30/.4)}
 .cards .pr-bar{position:relative;display:flex;align-items:center;gap:6px;height:34px;padding:0 13px}
 .pr-bar i{width:9px;height:9px;border-radius:50%;background:#cbc6bc}
 .cards .pr-bar span{position:absolute;inset:0;display:grid;place-content:center;font-size:13px;color:#6a655d;text-decoration:none!important}
 .pr-win img{display:block;width:100%;height:auto}
-.cards .pr-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px}
-.pr-track b{font-size:22px;line-height:1.25;letter-spacing:-.015em}
+.pr-track b{margin-top:20px;font-size:22px;line-height:1.25;letter-spacing:-.015em}
 .pr-track em{display:block;margin-top:2px;font-style:normal;line-height:1.4;color:#555}
 .pr-track small{display:block;margin-top:4px;font-size:14px;line-height:1.45}
-.cards .pr-track .pr-read{flex:none;font-size:15px;color:#6b6b6b;text-decoration:underline;text-decoration-color:#cfcdc8;text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
-.cards .pr-track a:hover .pr-read,.cards .pr-track a:focus-visible .pr-read{color:#333;text-decoration-color:#333}
-.pr-go{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:#333;cursor:pointer;transition:background .2s,opacity .2s}
+.cards .pr-track .pr-read{display:flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;margin-top:auto;min-height:48px;box-sizing:border-box;padding:0 22px;border-radius:24px;background:#333;color:#fff;font-size:16px;text-decoration:none!important;transition:background .2s}
+.pr-track small{margin-bottom:18px}
+.pr-read svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cards .pr-track a:hover .pr-read,.cards .pr-track a:focus-visible .pr-read{background:#000}
+.pr-go{width:48px;height:48px;padding:0;border:1px solid #cfcbc3;border-radius:50%;background:none;color:#333;cursor:pointer;transition:background .2s,opacity .2s}
 .pr-go svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pr-go:hover{background:#eeedea}.pr-go:disabled{opacity:.22;cursor:default;background:none}
 .pr-go:focus-visible,.pr-track:focus-visible{outline:2px solid #333;outline-offset:3px}.cards .pr-track a:focus-visible{outline:2px solid #333;outline-offset:-1px;border-radius:12px}
@@ -25,5 +26,8 @@
 @media (max-width:809.98px){
  .pr-stage{grid-template-columns:48px minmax(0,1fr) 48px;gap:12px 0;margin:0 auto;max-width:600px}
  .cards ul.pr-track{grid-column:1/-1;grid-row:1}.pr-go[data-d="-1"]{grid-area:2/1}.pr-go[data-d="1"]{grid-area:2/3}.pr-count{grid-area:2/2}
- .cards .pr-track li{padding:2px 2px 4px}.cards .pr-bar{height:28px}.pr-bar i{width:7px;height:7px}.cards .pr-row{margin-top:16px}
+ /* the next article shows at the edge, so it is clear there is more to swipe to */
+ .cards ul.pr-track{gap:14px;margin-inline:-24px;padding:0 24px;scroll-padding:0 24px}
+ .cards .pr-track li{flex:0 0 84%;padding:2px 0 4px 1px}.cards .pr-track li:last-child{scroll-snap-align:end}
+ .cards .pr-track .pr-read{align-self:stretch}.cards .pr-bar{height:28px}.pr-bar i{width:7px;height:7px}.pr-track b{margin-top:16px}
 }
