@@ -58,6 +58,6 @@ if(matchMedia('(hover:hover)').matches){
 addEventListener('hashchange',show);show();
 
 // contact
-const mail='anita.nobakht94@gmail.com';
+const mail='anitanobakht@protonmail.com';
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(mail);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('.mail a'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)};
 }

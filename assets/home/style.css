@@ -224,3 +224,5 @@ a.p:hover b{text-decoration-color:var(--accent)}
 #home~.contact h2{font-size:clamp(26px,2.2vw,30px)}
 #home~.contact .mail a{font-size:20px}
 }
+/* phones: keeps the address and the Copy button on one line */
+@media(max-width:430px){.mail a{font-size:clamp(14.5px,4.3vw,17px)}}
