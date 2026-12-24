@@ -1,0 +1,15 @@
+/* Exploded view on phones: a tall crop without small print, numbers beside the parts, names under it */
+.sp-pins,.sp-list{display:none}
+@media (max-width:809.98px){
+ [data-framer-name="Exploded"]>[data-framer-name="Image"]{aspect-ratio:1200/1688!important}
+ .sp-pins{display:block;position:absolute;inset:0;font:14px/1 "SF Pro Display Semibold",sans-serif;color:#a8480f}
+ .sp-pins i{position:absolute;top:var(--y);left:var(--x);right:15%;height:1px;background:#555}
+ .sp-pins i::before{content:"";position:absolute;left:-3px;top:-2px;width:5px;height:5px;border-radius:50%;background:#c8641f}
+ .sp-pins i::after{content:attr(data-n);position:absolute;left:calc(100% + 7px);top:-7px;font-style:normal}
+ .sp-pins .l{left:12%;right:calc(100% - var(--x));background:linear-gradient(90deg,#555 42%,#fff 42%)}
+ .sp-pins .l::before{left:auto;right:-3px}.sp-pins .l::after{left:auto;right:calc(100% + 7px)}
+ .sp-list{display:block;width:100%;margin:-28px 0 0;padding:0;list-style:none;font:16px/1.45 "SF Pro Display Regular",sans-serif;color:#767676}
+ .sp-list li{position:relative;padding:0 0 14px 38px}.sp-list li:last-child{padding-bottom:0}
+ .sp-list span{position:absolute;left:0;top:0;font-family:"SF Pro Display Semibold",sans-serif;color:#a8480f}
+ .sp-list b{display:block;font-family:"SF Pro Display Semibold",sans-serif;font-weight:600;color:#333}
+}
