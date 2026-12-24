@@ -188,7 +188,7 @@ a.p:hover b{text-decoration-color:var(--accent)}
  .wrap{width:100%}.cv-page{display:block!important;padding:0}.top h2,.top h1{font-size:26pt}.top p{font-size:12pt;margin:0}.top>div:first-child{display:flex;gap:10pt;align-items:baseline}.reach{margin-top:6pt;padding:4pt 0;gap:0 18pt}.reach a{padding:0;text-decoration:none}
  .cv-page .sum{max-width:none;font-size:11pt;font-weight:400;letter-spacing:0;margin-top:7pt;line-height:1.35}
  .part{display:block;margin-top:7pt}.part>h2{font-size:13pt;margin-bottom:4pt;font-weight:600;letter-spacing:-.01em}
- .jobs>li{grid-template-columns:32mm minmax(0,1fr);gap:3mm;padding:3.6pt 0;break-inside:avoid}.jobs small{font-size:9.5pt;line-height:1.5}.jobs h3{font-size:11pt}.jobs .k{margin-top:1pt}.jobs ul{margin-top:2pt;padding-left:12pt;max-width:none}.jobs ul li{padding:.2pt 0}.jobs .k{display:inline}.jobs .k+.k::before{content:". "}
+ .jobs>li{grid-template-columns:32mm minmax(0,1fr);gap:3mm;padding:3.6pt 0;break-inside:avoid}.jobs small{font-size:9.5pt;line-height:1.5;white-space:nowrap}.jobs h3{font-size:11pt}.jobs .k{margin-top:1pt}.jobs ul{margin-top:2pt;padding-left:12pt;max-width:none}.jobs ul li{padding:.2pt 0}.jobs .k{display:inline}.jobs .k+.k::before{content:". "}
  .skills i{display:inline!important}.skills br{display:none}.skills>div{display:grid;grid-template-columns:32mm minmax(0,1fr);gap:3mm}.skills{display:block;padding-top:4pt;break-inside:avoid}.skills h3{font-size:10pt;margin:0}.skills p{line-height:1.3}
 }
 
@@ -204,13 +204,13 @@ a.p:hover b{text-decoration-color:var(--accent)}
 .p.wide.digi .cover{--g:#0036DB;--t:88%;height:clamp(460px,43vw,600px);background:#0040FF;overflow:hidden}
 .digi .cover>.chev{inset:auto;left:50%;top:-34%;width:92%;height:auto;translate:-50% 0;transition:transform .9s cubic-bezier(.2,.85,.25,1)}.chev path{fill:none;stroke:#1F5AFF;stroke-width:44}
 .p.digi .glass{color:#fff}a.p.digi:hover b{text-decoration-color:#fff}
-.scr{position:absolute;inset:0;--w:clamp(196px,20.500vw,276px)}
-.scr img{left:50%;top:9%;width:var(--w);height:auto;margin-left:calc(var(--w)/-2);border-radius:calc(var(--w)*.12);box-shadow:0 0 0 6px #0B1424,0 30px 60px -18px rgb(0 10 60/.6)}
-.scr .s1{transform:translate(-122%,11%)}.scr .s3{transform:translate(122%,11%)}
-.scr .slip{width:calc(var(--w)*1.12);margin-left:0;top:40%;border-radius:12px;box-shadow:0 22px 44px -14px rgb(0 10 60/.6);transform:translate(8%,0) rotate(-7deg)}
-.on .chev{transform:translateY(-5%)}.on .scr .s2{transform:translateY(-3%)}.on .scr .s1{transform:translate(-126%,6%)}.on .scr .s3{transform:translate(126%,6%)}.on .scr .slip{transform:translate(30%,-12%) rotate(4deg)}
+.digi .scr{position:absolute;inset:0;--w:clamp(196px,20.500vw,276px)}
+.digi .scr img{left:50%;top:9%;width:var(--w);height:auto;margin-left:calc(var(--w)/-2);border-radius:calc(var(--w)*.12);box-shadow:0 0 0 6px #0B1424,0 30px 60px -18px rgb(0 10 60/.6)}
+.digi .scr .s1{transform:translate(-122%,11%)}.digi .scr .s3{transform:translate(122%,11%)}
+.digi .scr .slip{width:calc(var(--w)*1.12);margin-left:0;top:40%;border-radius:12px;box-shadow:0 22px 44px -14px rgb(0 10 60/.6);transform:translate(8%,0) rotate(-7deg)}
+.on .chev{transform:translateY(-5%)}.digi.on .scr .s2{transform:translateY(-3%)}.digi.on .scr .s1{transform:translate(-126%,6%)}.digi.on .scr .s3{transform:translate(126%,6%)}.digi.on .scr .slip{transform:translate(30%,-12%) rotate(4deg)}
 .p.big .cover{min-height:clamp(360px,36vw,510px)}.next .p.soon{flex:1;display:flex}.next .p.soon .cover{flex:1}
-@media(max-width:760px){.p.wide.digi .cover{height:490px}.digi .cover>.chev{width:150%;top:-8%}.scr{--w:188px}.scr img{top:68px}.scr .slip{top:212px;width:210px;transform:translate(-26%,0) rotate(-7deg)}.on .scr .slip{transform:translate(-20%,-14%) rotate(3deg)}.next .p.soon{flex:none}}
+@media(max-width:760px){.p.wide.digi .cover{height:490px}.digi .cover>.chev{width:150%;top:-8%}.digi .scr{--w:188px}.digi .scr img{top:68px}.digi .scr .slip{top:212px;width:210px;transform:translate(-26%,0) rotate(-7deg)}.digi.on .scr .slip{transform:translate(-20%,-14%) rotate(3deg)}.next .p.soon{flex:none}}
 /* Home, desktop only: calmer heading sizes. Phones, tablets and the resume keep theirs. */
 @media screen and (min-width:1001px){
 #home h1{font-size:clamp(56px,5vw,72px)}
