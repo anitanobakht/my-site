@@ -38,14 +38,14 @@ h1{font-size:clamp(31px,6vw,88px)}h1 span{display:block}
 .say .more{max-width:52ch;margin:14px 0 32px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .me{position:relative;display:block;width:100%;aspect-ratio:5/6;padding:0;border:0;border-radius:28px;background:var(--cover);cursor:pointer;transition:background .4s}
-/* the curls sit outside the frame, the jacket stays inside its rounded corners */
-.me .box,.me .low,.me .top{position:absolute;overflow:hidden;transition:opacity .4s}
+/* the curls sit outside the frame, the jacket stays inside its rounded corners; the two halves overlap so no gap opens between them while scrolling */
+.me .art{position:absolute;inset:0;transition:opacity .4s}.me .box,.me .low,.me .top{position:absolute;overflow:hidden}
 .me .box{inset:0;border-radius:28px}.me .low,.me .top{left:-7%;width:114%}
-.me .top{top:-5.7%;height:84.5%}.me .low{bottom:0;height:21.3%}
+.me .top{top:-5.7%;height:84.5%}.me .low{bottom:0;height:32%}
 .me .low img,.me .top img{position:absolute;left:0;width:100%;height:auto}.me .top img{top:0}.me .low img{bottom:0}
 .me .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px;opacity:0;transition:opacity .4s}
-.me.on .ph{opacity:1}.me.on .top,.me.on .low{opacity:0}
-@media(hover:hover){.me:hover .ph{opacity:1}.me:hover .top,.me:hover .low{opacity:0}}
+.me.on .ph{opacity:1}.me.on .art{opacity:0}
+@media(hover:hover){.me:hover .ph{opacity:1}.me:hover .art{opacity:0}}
 @media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr) 200px;gap:32px;padding-block:116px 32px;min-height:min(620px,70svh)}}
 @media(max-width:680px){.intro{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:116px 32px;min-height:min(860px,94svh);align-content:center}.me{order:-1;width:136px;margin-left:10px;border-radius:20px}.me .ph,.me .box{border-radius:20px}}
 

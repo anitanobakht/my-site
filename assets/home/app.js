@@ -45,6 +45,10 @@ if(me){
   addEventListener('scroll',()=>{if(me.classList.contains('on')&&Math.abs(scrollY-meY)>12)me.classList.remove('on')},{passive:true});
 }
 
+// a picture that fails on a weak connection is tried twice more; until it arrives its place stays empty
+const again=(i,n=0)=>{if(n>1)return;i.style.visibility='hidden';const u=i.src.split('?')[0];setTimeout(()=>{i.onload=()=>{i.style.visibility='';i.onload=i.onerror=null};i.onerror=()=>again(i,n+1);i.src=u+'?again='+(n+1)},1200*(n+1))};
+for(const i of $$('img'))if(i.complete&&i.src&&!i.naturalWidth&&i.loading!=='lazy')again(i);else i.addEventListener('error',()=>{if(!i.onerror)again(i)},{once:true});
+
 // covers: move on hover or focus; on touch screens, when the cover is mid-screen
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const act=(p,on)=>p.classList.toggle('on',on);

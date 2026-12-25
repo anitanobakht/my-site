@@ -1,3 +1,21 @@
+// A picture that fails on a weak connection is tried twice more; until it arrives its place stays empty
+(() => {
+  const again = (el, n) => {
+    if (n > 2) return;
+    el.style.visibility = 'hidden';
+    const url = el.src.split('?')[0];
+    setTimeout(() => {
+      el.onload = () => { el.style.visibility = ''; el.onload = el.onerror = null; };
+      el.onerror = () => again(el, n + 1);
+      el.removeAttribute('srcset');
+      el.src = url + '?again=' + n;
+    }, 1200 * n);
+  };
+  document.querySelectorAll('img').forEach(el => {
+    if (el.complete && el.src && !el.naturalWidth && el.loading !== 'lazy') again(el, 1);
+    else el.addEventListener('error', () => { if (!el.onerror) again(el, 1); }, { once: true });
+  });
+})();
 // Shows a shimmer in place of each picture or video until it can be seen
 (() => {
   const wait = (el, ready, listen) => {
