@@ -168,6 +168,14 @@ a.p:hover b{text-decoration-color:var(--accent)}
 @media(min-width:761px) and (max-width:1000px){.tool .shot{top:32%}}
 @media(max-width:760px){.ban.cover:not(.tool){height:400px}.p.big .cover{height:360px}.tool .shot{top:23%}.glass b,.next .glass b{font-size:23px}}
 
+/* vacjadium: the logo stands in for the title, as on the Sip Sec card; the photo stays light in both themes */
+.vac .cover,:root[data-theme=dark] .vac .cover{--g:#DAD9CF;--t:76%}.vac .full{object-position:50% 100%;transform-origin:50% 60%}.vac.on .full{transform:scale(1.025)}.vac .cover{overflow:hidden}
+.vac .glass{color:#1D2A25;align-items:flex-end}.vac .glass .wm{position:static;width:clamp(168px,17vw,236px);margin:0 0 8px}
+/* keep the glowing cup, the point of the product, above the text */
+.vac .glass{padding-top:44px}.vac .cover{background:#C3C4B8}
+@media(min-width:761px) and (max-width:1000px){.vac.p.wide .cover{height:460px}}
+@media(max-width:760px){.vac .full{inset:auto;left:50%;top:-13%;width:max(100%,480px);height:auto;translate:-50% 0;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}}
+
 .cv-page{padding-block:150px 110px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 .top h2,.top h1{font-size:clamp(40px,6vw,80px)}.top p{margin:8px 0 0;font-size:22px;color:var(--soft)}
