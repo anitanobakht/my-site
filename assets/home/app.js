@@ -17,22 +17,32 @@ const show=()=>{const id=location.hash.slice(1);
   else if(id&&document.getElementById(id)){const t=document.getElementById(id);t.scrollIntoView();if(t.matches('a.p')){clearTimeout(show.t);show.t=setTimeout(()=>{act(t,true);setTimeout(()=>act(t,false),2600)},650)}}
   track()};
 
-// menu: the pill marks the current section; the fill behind it grows towards the next tab and arrives as that section begins
+// menu: the pill marks the current section; the tint behind it crosses each tab while its section is being read
 const nav=$('.nav'),items=$$('.nav a[href^="#"]:not(.cv)').map(a=>[a,$(a.getAttribute('href'))]);
+// each value glides to its target and keeps its speed when the target moves, so nothing jumps
+const glide={f:{t:.16},x:{t:.13},w:{t:.13}},still=matchMedia('(prefers-reduced-motion:reduce)');let frame=0,then=0;
+const paint=()=>{for(const k in glide)nav.style.setProperty('--'+k,glide[k].at.toFixed(2)+'px')};
+const step=now=>{
+  const dt=Math.min(.05,Math.max(0,now-then)/1000);then=now;let busy=false;
+  for(const k in glide){const g=glide[k],o=2/g.t,e=Math.exp(-o*dt),d=g.at-g.to,q=(g.v+o*d)*dt;g.v=(g.v-o*q)*e;g.at=g.to+(d+q)*e;
+    if(Math.abs(g.at-g.to)<.05&&Math.abs(g.v)<1){g.at=g.to;g.v=0}else busy=true}
+  paint();frame=busy?requestAnimationFrame(step):0};
 const track=()=>{
-  const y=scrollY,max=root.scrollHeight-innerHeight,pad=parseFloat(getComputedStyle(nav).paddingLeft);
+  const y=scrollY,vh=innerHeight,max=root.scrollHeight-vh,width=nav.offsetWidth,soft=width*.28;
   const vis=items.filter(([a,t])=>a.offsetParent&&t.offsetParent!==null);
-  const starts=vis.map(([,t],i)=>i?Math.min(max-4,t.getBoundingClientRect().top+y-innerHeight*.4):0);
-  const end=a=>a.offsetLeft+a.offsetWidth+pad;
+  const starts=vis.map(([,t],i)=>{const top=t.getBoundingClientRect().top+y;return i?Math.min(top-vh*.4,max-Math.min(vh*.35,(root.scrollHeight-top)*.75)):0});
   let n=cv?-1:0;if(!cv)starts.forEach((s,i)=>{if(max>0&&y>=s)n=Math.max(n,i)});
-  const cur=vis[n],next=cur&&vis[n+1];let fill;
-  if(cv)fill=max>0?Math.min(1,Math.max(0,y/max))*end(cvLink):0;
-  else{fill=end(cur[0]);if(next){const part=(y-starts[n])/(starts[n+1]-starts[n]);fill+=(end(next[0])-fill)*Math.min(1,Math.max(0,part))}}
-  nav.style.setProperty('--f',fill.toFixed(1)+'px');
-  for(const i of items){i===cur?i[0].setAttribute('aria-current','true'):i[0].removeAttribute('aria-current');i[0].classList.toggle('past',!cv&&vis.indexOf(i)>-1&&vis.indexOf(i)<n)}
-  cv&&!cur?cvLink.setAttribute('aria-current','page'):cvLink.removeAttribute('aria-current');
-  const on=cur?cur[0]:cvLink;nav.style.setProperty('--x',on.offsetLeft+'px');nav.style.setProperty('--w',on.offsetWidth+'px');
-  if(!nav.classList.contains('live')){void nav.offsetWidth;nav.classList.add('live')}
+  const cur=vis[n],on=cur?cur[0]:cvLink,part=(from,to)=>to>from?Math.min(1,Math.max(0,(y-from)/(to-from))):0;
+  const edge=i=>i?vis[i][0].offsetLeft+(i===vis.length-1?vis[i][0].offsetWidth/2:0):-soft/2;
+  const left=cur?edge(n):-soft/2,right=cur&&vis[n+1]?edge(n+1):width+soft*.6;
+  const to={f:left+(right-left)*(cur?part(starts[n],starts[n+1]??max):part(0,max)),x:on.offsetLeft,w:on.offsetWidth};
+  for(const i of items)i===cur?i[0].setAttribute('aria-current','true'):i[0].removeAttribute('aria-current');
+  cur?cvLink.removeAttribute('aria-current'):cvLink.setAttribute('aria-current','page');
+  nav.style.setProperty('--soften',soft.toFixed(1)+'px');
+  const first=!nav.classList.contains('live');
+  for(const k in glide){const g=glide[k];g.to=to[k];if(first||still.matches){g.at=g.to;g.v=0}}
+  if(first||still.matches){paint();nav.classList.add('live')}
+  else if(!frame){then=performance.now();frame=requestAnimationFrame(step)}
 };
 document.fonts?.ready.then(track);
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
