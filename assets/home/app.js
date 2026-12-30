@@ -17,17 +17,24 @@ const show=()=>{const id=location.hash.slice(1);
   else if(id&&document.getElementById(id)){const t=document.getElementById(id);t.scrollIntoView();if(t.matches('a.p')){clearTimeout(show.t);show.t=setTimeout(()=>{act(t,true);setTimeout(()=>act(t,false),2600)},650)}}
   track()};
 
-// menu: active section, and how full it is
+// menu: the pill marks the current section; the fill behind it grows towards the next tab and arrives as that section begins
 const nav=$('.nav'),items=$$('.nav a[href^="#"]:not(.cv)').map(a=>[a,$(a.getAttribute('href'))]);
 const track=()=>{
-  const y=scrollY,max=root.scrollHeight-innerHeight;
-  nav.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(3):0);
-  const vis=items.filter(([a,t])=>a.offsetParent&&t.offsetParent!==null);let cur=cv?null:vis[0];
-  for(const i of vis)if(i[1].getBoundingClientRect().top<innerHeight*.4)cur=i;
-  if(max>0&&y>=max-4)cur=vis.at(-1);
-  for(const i of items)i===cur?i[0].setAttribute('aria-current','true'):i[0].removeAttribute('aria-current');
+  const y=scrollY,max=root.scrollHeight-innerHeight,pad=parseFloat(getComputedStyle(nav).paddingLeft);
+  const vis=items.filter(([a,t])=>a.offsetParent&&t.offsetParent!==null);
+  const starts=vis.map(([,t],i)=>i?Math.min(max-4,t.getBoundingClientRect().top+y-innerHeight*.4):0);
+  const end=a=>a.offsetLeft+a.offsetWidth+pad;
+  let n=cv?-1:0;if(!cv)starts.forEach((s,i)=>{if(max>0&&y>=s)n=Math.max(n,i)});
+  const cur=vis[n],next=cur&&vis[n+1];let fill;
+  if(cv)fill=max>0?Math.min(1,Math.max(0,y/max))*end(cvLink):0;
+  else{fill=end(cur[0]);if(next){const part=(y-starts[n])/(starts[n+1]-starts[n]);fill+=(end(next[0])-fill)*Math.min(1,Math.max(0,part))}}
+  nav.style.setProperty('--f',fill.toFixed(1)+'px');
+  for(const i of items){i===cur?i[0].setAttribute('aria-current','true'):i[0].removeAttribute('aria-current');i[0].classList.toggle('past',!cv&&vis.indexOf(i)>-1&&vis.indexOf(i)<n)}
   cv&&!cur?cvLink.setAttribute('aria-current','page'):cvLink.removeAttribute('aria-current');
+  const on=cur?cur[0]:cvLink;nav.style.setProperty('--x',on.offsetLeft+'px');nav.style.setProperty('--w',on.offsetWidth+'px');
+  if(!nav.classList.contains('live')){void nav.offsetWidth;nav.classList.add('live')}
 };
+document.fonts?.ready.then(track);
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
 
 // the role line: each one stays about five seconds, and waits while you point at it

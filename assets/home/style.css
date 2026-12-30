@@ -1,6 +1,6 @@
 @font-face{font-family:"Instrument Sans";src:url(is.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--fill:rgb(218 238 232/.8);--hero:#DAEEE8;--field:#FFF9EC;--cover:#F5F2EB;--plum:#6A1450;--main:var(--plum);--heroink:#21101C;--herobg:var(--canvas);--canvas:#fff;--accent:var(--plum);--onacc:#fff;--ink:#21101C;--soft:#67565F;--line:#E6DFE3;--card:#fff;--on:#fff;--btn:var(--plum);--pill:var(--plum);--onpill:#fff}
-:root[data-theme=dark]{color-scheme:dark;--fill:rgb(218 238 232/.16);--canvas:#170C14;--ink:#F6F1F4;--soft:#BFB0B9;--line:#3A2934;--card:#2A1825;--accent:var(--hero);--onacc:#21101C;--btn:var(--hero);--on:#21101C;--pill:var(--hero);--onpill:#21101C;--heroink:#F6F1F4;--herobg:#3D0E2F;--cover:#2B1A26}
+:root{color-scheme:light;--fill:#C6E8DD;--hero:#DAEEE8;--field:#FFF9EC;--cover:#F5F2EB;--plum:#6A1450;--main:var(--plum);--heroink:#21101C;--herobg:var(--canvas);--canvas:#fff;--accent:var(--plum);--onacc:#fff;--ink:#21101C;--soft:#67565F;--line:#E6DFE3;--card:#fff;--on:#fff;--btn:var(--plum);--pill:var(--plum);--onpill:#fff}
+:root[data-theme=dark]{color-scheme:dark;--fill:#3A4A49;--canvas:#170C14;--ink:#F6F1F4;--soft:#BFB0B9;--line:#3A2934;--card:#2A1825;--accent:var(--hero);--onacc:#21101C;--btn:var(--hero);--on:#21101C;--pill:var(--hero);--onpill:#21101C;--heroink:#F6F1F4;--herobg:#3D0E2F;--cover:#2B1A26}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
@@ -24,7 +24,12 @@ h2{font-size:clamp(30px,3.4vw,44px)}
 .sun,:root[data-theme=dark] .moon{opacity:0;transform:rotate(-90deg) scale(.4)}
 :root[data-theme=dark] .sun{opacity:1;transform:none}
 /* the menu fills, very quietly, as you move down the page */
-.nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:calc(.25 + var(--p,0)*.75);background:linear-gradient(90deg,var(--fill) calc(var(--p,0)*130% - 30%),transparent calc(var(--p,0)*130%))}
+/* the mint fill is reading progress: it grows from the current tab to the next one, and the pill moves over when it gets there */
+.nav::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:99px;background:var(--fill);translate:calc(var(--f,0px) - 100%)}
+.nav::after{content:"";position:absolute;z-index:-1;left:0;top:50%;height:44px;width:var(--w,0);translate:var(--x,0) -50%;border-radius:99px;background:var(--pill);opacity:0}
+.nav.live::after{opacity:1;transition:translate .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1)}
+.nav.live a[aria-current]{background:none}
+.nav a.past:not([aria-current]){color:var(--ink)}
 @media(max-width:760px){.nav{top:12px}.nav{padding:5px;gap:0}.nav a{padding:0 12px;font-size:15px}.nav button{padding:0 10px}.nav .opt{display:none}}
 
 #about{background:var(--herobg);color:var(--heroink);transition:background .4s}#about .more{color:inherit;opacity:.82}#about .alt{color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
