@@ -1,6 +1,6 @@
 @font-face{font-family:"Instrument Sans";src:url(is.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;--glass:60%;--quiet:#C1E8DC;--onquiet:var(--ink);--fill:rgb(176 226 210/.78);--hero:#DAEEE8;--field:#FFF9EC;--cover:#F5F2EB;--plum:#6A1450;--main:var(--plum);--heroink:#21101C;--herobg:var(--canvas);--canvas:#fff;--accent:var(--plum);--onacc:#fff;--ink:#21101C;--soft:#67565F;--line:#E6DFE3;--card:#fff;--on:#fff;--btn:var(--plum);--pill:var(--plum);--onpill:#fff}
-:root[data-theme=dark]{color-scheme:dark;--quiet:var(--line);--glass:76%;--fill:rgb(66 104 98/.8);--canvas:#170C14;--ink:#F6F1F4;--soft:#BFB0B9;--line:#3A2934;--card:#2A1825;--accent:var(--hero);--onacc:#21101C;--btn:var(--hero);--on:#21101C;--pill:var(--hero);--onpill:#21101C;--heroink:#F6F1F4;--herobg:#3D0E2F;--cover:#2B1A26}
+:root[data-theme=dark]{color-scheme:dark;--quiet:transparent;--glass:76%;--fill:rgb(66 104 98/.8);--canvas:#170C14;--ink:#F6F1F4;--soft:#BFB0B9;--line:#3A2934;--card:#2A1825;--accent:var(--hero);--onacc:#21101C;--btn:var(--hero);--on:#21101C;--pill:var(--hero);--onpill:#21101C;--heroink:#F6F1F4;--herobg:#3D0E2F;--cover:#2B1A26}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
@@ -48,14 +48,16 @@ h1{font-size:clamp(31px,6vw,88px)}h1 span{display:block}
 .lead{margin:22px 0 0;font-size:clamp(20px,2vw,27px);letter-spacing:-.015em;line-height:1.3;font-weight:500}
 .say .more{max-width:52ch;margin:14px 0 32px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-/* the resume button: the menu green in light mode, the divider tone in dark mode, where the main button is already mint; no outline */
+/* the resume button: filled with the menu green in light mode. In dark mode the main button is already mint, so this one is plum with a light outline */
 #about .cvb{background:var(--quiet);color:var(--onquiet);box-shadow:none}
+[data-theme=dark] #about .cvb{box-shadow:inset 0 0 0 1.5px var(--onquiet)}
 .doc{width:20px;height:20px;margin:0 9px 0 -4px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .float{display:none}
 @media screen and (max-width:760px){.acts{gap:10px}.acts .btn{padding:0 18px}
 /* the resume button comes along once the one at the top has scrolled away, and leaves before the contact section */
 .float{position:fixed;z-index:8;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;box-shadow:0 8px 26px rgb(20 24 18/.24);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility 0s .3s}
 .btn.float{background:var(--quiet);color:var(--onquiet)}
+[data-theme=dark] .btn.float{background:var(--plum);box-shadow:inset 0 0 0 1.5px var(--onquiet),0 8px 26px rgb(0 0 0/.4)}
 .float.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}}
 .me{position:relative;display:block;width:100%;aspect-ratio:5/6;padding:0;border:0;border-radius:28px;background:var(--cover);cursor:pointer;transition:background .4s}
 /* the curls sit outside the frame, the jacket stays inside its rounded corners; the two halves overlap so no gap opens between them while scrolling */
