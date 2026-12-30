@@ -96,6 +96,10 @@ if(matchMedia('(hover:hover)').matches){
 }
 addEventListener('hashchange',show);show();
 
+// phones: the floating resume button shows between the top buttons and the contact section
+const float=$('.float');
+if(float){const seen=new Set([$('.acts')]);const io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);float.classList.toggle('on',!seen.size)},{rootMargin:'-80px 0px 0px'});io.observe($('.acts'));io.observe($('#contact'))}
+
 // contact
 const mail='anitanobakht@protonmail.com';
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(mail);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('.mail a'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)};
