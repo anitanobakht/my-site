@@ -18,34 +18,52 @@ const show=()=>{const id=location.hash.slice(1);
   track()};
 
 // menu: the pill marks the current section; the tint behind it crosses each tab while its section is being read
-const nav=$('.nav'),items=$$('.nav a[href^="#"]:not(.cv)').map(a=>[a,$(a.getAttribute('href'))]);
+const nav=$('.nav'),tint=$('.nav .tint'),pill=$('.nav .pill'),items=$$('.nav a[href^="#"]:not(.cv)').map(a=>[a,$(a.getAttribute('href'))]);
 // each value glides to its target and keeps its speed when the target moves, so nothing jumps
-const glide={f:{t:.16},x:{t:.13},w:{t:.13}},still=matchMedia('(prefers-reduced-motion:reduce)');let frame=0,then=0;
-const paint=()=>{for(const k in glide)nav.style.setProperty('--'+k,glide[k].at.toFixed(2)+'px')};
+const glide={f:{t:.3},x:{t:.22},w:{t:.22}},still=matchMedia('(prefers-reduced-motion:reduce)');
+let frame=0,then=0,bar=0,max=0,vis=[],starts=[],curve=()=>0,shown,aim=null,aimEnd=0;
+const paint=()=>{
+  tint.style.transform=`translate3d(${(glide.f.at-bar*1.72).toFixed(2)}px,0,0)`;
+  pill.style.transform=`translate3d(${glide.x.at.toFixed(2)}px,0,0)`;pill.style.width=glide.w.at.toFixed(2)+'px'};
 const step=now=>{
-  const dt=Math.min(.05,Math.max(0,now-then)/1000);then=now;let busy=false;
+  const dt=then?Math.min(.05,Math.max(0,now-then)/1000):1/60;then=now;let busy=false;
   for(const k in glide){const g=glide[k],o=2/g.t,e=Math.exp(-o*dt),d=g.at-g.to,q=(g.v+o*d)*dt;g.v=(g.v-o*q)*e;g.at=g.to+(d+q)*e;
     if(Math.abs(g.at-g.to)<.05&&Math.abs(g.v)<1){g.at=g.to;g.v=0}else busy=true}
   paint();frame=busy?requestAnimationFrame(step):0};
+// a curve through the points that never turns back and has no sudden change of speed
+const through=(xs,ys)=>{
+  const n=xs.length,h=[],d=[];for(let i=0;i<n-1;i++){h[i]=Math.max(1,xs[i+1]-xs[i]);d[i]=(ys[i+1]-ys[i])/h[i]}
+  const m=xs.map((_,i)=>i===0?d[0]:i===n-1?d[n-2]:d[i-1]*d[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/d[i-1]+(h[i]+2*h[i-1])/d[i]));
+  return x=>{let i=0;while(i<n-2&&x>xs[i+1])i++;const t=Math.min(1,Math.max(0,(x-xs[i])/h[i])),u=1-t;
+    return u*u*(1+2*t)*ys[i]+t*u*u*h[i]*m[i]+t*t*(3-2*t)*ys[i+1]-t*t*u*h[i]*m[i+1]}};
+// sizes are read only when the page changes, not while it scrolls
+const measure=()=>{
+  const vh=innerHeight,full=root.scrollHeight;bar=nav.offsetWidth;max=full-vh;
+  vis=cv?[]:items.filter(([a,t])=>a.offsetParent&&t.offsetParent!==null);
+  starts=vis.map(([,t],i)=>{const top=t.getBoundingClientRect().top+scrollY;return i?Math.min(top-vh*.4,max-Math.min(vh*.35,(full-top)*.75)):0});
+  const at=vis.map(([a],i)=>i?a.offsetLeft+(i===vis.length-1?a.offsetWidth*.8:0):-bar*.14);
+  curve=max>0?through([...(vis.length?starts:[0]),max],[...(vis.length?at:[-bar*.14]),bar*1.1]):()=>-bar*.14;
+  track()};
 const track=()=>{
-  const y=scrollY,vh=innerHeight,max=root.scrollHeight-vh,width=nav.offsetWidth,soft=width*.28;
-  const vis=items.filter(([a,t])=>a.offsetParent&&t.offsetParent!==null);
-  const starts=vis.map(([,t],i)=>{const top=t.getBoundingClientRect().top+y;return i?Math.min(top-vh*.4,max-Math.min(vh*.35,(root.scrollHeight-top)*.75)):0});
-  let n=cv?-1:0;if(!cv)starts.forEach((s,i)=>{if(max>0&&y>=s)n=Math.max(n,i)});
-  const cur=vis[n],on=cur?cur[0]:cvLink,part=(from,to)=>to>from?Math.min(1,Math.max(0,(y-from)/(to-from))):0;
-  const edge=i=>i?vis[i][0].offsetLeft+(i===vis.length-1?vis[i][0].offsetWidth/2:0):-soft/2;
-  const left=cur?edge(n):-soft/2,right=cur&&vis[n+1]?edge(n+1):width+soft*.6;
-  const to={f:left+(right-left)*(cur?part(starts[n],starts[n+1]??max):part(0,max)),x:on.offsetLeft,w:on.offsetWidth};
-  for(const i of items)i===cur?i[0].setAttribute('aria-current','true'):i[0].removeAttribute('aria-current');
-  cur?cvLink.removeAttribute('aria-current'):cvLink.setAttribute('aria-current','page');
-  nav.style.setProperty('--soften',soft.toFixed(1)+'px');
-  const first=!nav.classList.contains('live');
+  if(!bar)return measure();
+  const y=scrollY;let n=0;starts.forEach((s,i)=>{if(max>0&&y>=s)n=i});
+  const cur=aim||vis[n],on=cur?cur[0]:cvLink;
+  if(on!==shown){shown=on;
+    for(const i of items)i===cur?i[0].setAttribute('aria-current','true'):i[0].removeAttribute('aria-current');
+    cur?cvLink.removeAttribute('aria-current'):cvLink.setAttribute('aria-current','page')}
+  const to={f:curve(y),x:on.offsetLeft,w:on.offsetWidth},first=!nav.classList.contains('live');
   for(const k in glide){const g=glide[k];g.to=to[k];if(first||still.matches){g.at=g.to;g.v=0}}
   if(first||still.matches){paint();nav.classList.add('live')}
-  else if(!frame){then=performance.now();frame=requestAnimationFrame(step)}
+  else if(!frame){then=0;frame=requestAnimationFrame(step)}
 };
-document.fonts?.ready.then(track);
-addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
+// a click sends the pill straight to its tab, without stopping at the ones it passes
+const free=()=>{clearTimeout(aimEnd);if(aim){aim=null;track()}},hold=()=>{clearTimeout(aimEnd);aimEnd=setTimeout(free,180)};
+for(const i of items)i[0].addEventListener('click',()=>{if(cv||!vis.includes(i))return;aim=i;track();hold()});
+addEventListener('scroll',()=>{if(aim)hold()},{passive:true});
+for(const t of['wheel','touchstart'])addEventListener(t,free,{passive:true});
+new ResizeObserver(measure).observe(document.body);
+document.fonts?.ready.then(measure);
+addEventListener('scroll',track,{passive:true});addEventListener('resize',measure);
 
 // the role line: each one stays about five seconds, and waits while you point at it
 const roles=$$('.role i');let at=0,held=false;
